@@ -114,7 +114,7 @@ body {
   z-index: 100;
 }
 
-.progress-fill { height: 100%; width: 0%; background: var(--yellow); }
+.progress-fill { height: 100%; width: 100%; background: var(--yellow); transform: scaleX(0); transform-origin: 0 50%; }
 
 /* Sticky Nav */
 .site-nav {
@@ -305,8 +305,8 @@ body {
 /* =========================================================
    ACT 1: RED OPENING LOGO + ZOOM PORTAL
    ========================================================= */
-.portal-track { position: relative; height: 580vh; background: var(--red); }
-.portal-sticky { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--red); }
+.portal-track { position: relative; height: 480vh; height: 480svh; background: var(--red); }
+.portal-sticky { position: sticky; top: 0; height: 100vh; height: 100dvh; width: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--red); }
 .portal-red-bg { position: absolute; inset: 0; background: var(--red); z-index: 1; }
 .portal-white-veil { position: absolute; inset: 0; background: var(--white); opacity: 0; z-index: 4; pointer-events: none; }
 
@@ -347,117 +347,25 @@ body {
   background: linear-gradient(90deg, transparent 4%, rgba(175, 22, 22, 0.35) 50%, transparent 96%);
 }
 
-/* Single shared 3D camera at horizon center (50% 47%) so floor, highway, and billboards share 1 vanishing point */
+/* Lightweight SVG Floor Grid + Bounded 3D Highway */
+.floor-grid-svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 47%;
+  width: 100%;
+  height: 53%;
+  z-index: 1;
+  pointer-events: none;
+}
+
 .road-stage-3d {
   position: absolute;
   inset: 0;
+  z-index: 2;
   perspective: 420px;
   perspective-origin: 50% 47%;
-  transform-style: preserve-3d;
   overflow: hidden;
-}
-
-.road-horizon-mist {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 46.5%;
-  height: 54px;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(180deg, var(--white) 10%, rgba(254, 254, 254, 0.72) 45%, rgba(254, 254, 254, 0) 100%);
-}
-
-.road-floor-plane {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 7200px;
-  height: 4400px;
-  transform-origin: 50% 100%;
-  transform: translateX(-50%) rotateX(88.8deg);
-  transform-style: preserve-3d;
-  background: linear-gradient(180deg, rgba(254, 254, 254, 0) 0%, #fbf6f4 25%, #f7ece8 100%);
-  overflow: hidden;
-}
-
-.floor-grid {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -280px;
-  bottom: 0;
-  background-image:
-    linear-gradient(to right, rgba(175, 22, 22, 0.085) 1.5px, transparent 1.5px),
-    linear-gradient(to bottom, rgba(175, 22, 22, 0.085) 1.5px, transparent 1.5px);
-  background-size: 160px 220px;
-  will-change: transform;
-}
-
-.road-highway {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: min(290px, 44vw);
-  transform: translateX(-50%);
-  overflow: hidden;
-  box-shadow: 0 0 90px 24px rgba(175, 22, 22, 0.14);
-}
-
-.road-surface {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #170505 0%, #2f0b0b 25%, #461616 50%, #2f0b0b 75%, #170505 100%);
-}
-
-.road-lane-sheen {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 50% 12%, rgba(253, 218, 87, 0.34) 0%, rgba(175, 22, 22, 0.5) 38%, transparent 72%);
-  pointer-events: none;
-}
-
-.road-curb {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 8px;
-  background: linear-gradient(180deg, rgba(253, 218, 87, 0.85) 0%, var(--red) 40%, #efe0dc 100%);
-}
-
-.road-curb-l { left: 0; }
-.road-curb-r { right: 0; }
-
-.road-ticks {
-  position: absolute;
-  top: -360px;
-  bottom: 0;
-  width: 4px;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(254, 254, 254, 0.85) 0 70px,
-    transparent 70px 220px
-  );
-  will-change: transform;
-}
-
-.road-ticks-l { left: 16px; }
-.road-ticks-r { right: 16px; }
-
-.road-dashes {
-  position: absolute;
-  left: 50%;
-  top: -360px;
-  bottom: 0;
-  width: 9px;
-  transform: translateX(-50%) translateY(0px);
-  background: repeating-linear-gradient(
-    to bottom,
-    var(--yellow) 0 105px,
-    transparent 105px 220px
-  );
-  will-change: transform;
 }
 
 .logo-stage {
@@ -533,13 +441,12 @@ body {
   50% { transform: translateY(6px); }
 }
 
-/* 3D Roadside Billboards sharing the same 3D floor & vanishing point as the road */
+/* Roadside Billboards cleanly anchored without overlapping Z-fighting slabs */
 .road-boards {
   position: absolute;
   inset: 0;
   z-index: 6;
   pointer-events: none;
-  transform-style: preserve-3d;
 }
 
 .road-board {
@@ -548,13 +455,11 @@ body {
   bottom: 0;
   opacity: 0;
   transform-origin: 50% 100%;
-  transform-style: preserve-3d;
   will-change: transform, opacity;
 }
 
 .board-3d {
   position: relative;
-  transform-style: preserve-3d;
 }
 
 .board-pop-tag {
@@ -572,14 +477,12 @@ body {
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  transform: translateZ(28px);
-  box-shadow: 0 3px 0 #6b0a0a, 0 8px 16px rgba(24, 5, 5, 0.28);
+  box-shadow: 0 3px 0 #6b0a0a, 0 8px 16px rgba(24, 5, 5, 0.24);
 }
 
 .board-card {
   position: relative;
   width: min(330px, 46vw);
-  transform-style: preserve-3d;
   text-align: left;
 }
 
@@ -591,17 +494,11 @@ body {
   border-top: 4px solid var(--red);
   border-radius: 14px;
   padding: 22px 22px 18px;
-  transform: translateZ(14px);
+  box-shadow: 0 5px 0 #7a0d0d, 0 18px 34px -8px rgba(24, 5, 5, 0.28);
 }
 
 .board-depth-edge {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: 14px;
-  background: linear-gradient(145deg, #8b1111 0%, #420707 100%);
-  transform: translateZ(-4px);
-  box-shadow: 0 22px 44px -8px rgba(22, 4, 4, 0.42);
+  display: none;
 }
 
 .board-face strong {
@@ -611,7 +508,6 @@ body {
   font-weight: 700;
   line-height: 1.14;
   color: #1a0606;
-  transform: translateZ(8px);
 }
 
 .board-sub {
@@ -740,9 +636,11 @@ body {
 
 .v-spine-fill {
   width: 100%;
-  height: 0%;
+  height: 100%;
   background: var(--red);
-  transition: height 0.2s linear;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 0.2s linear;
 }
 
 .v-item {
@@ -1185,8 +1083,6 @@ body {
   position: relative;
   aspect-ratio: 4 / 3;
   background: rgba(175, 22, 22, 0.86);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1199,6 +1095,10 @@ body {
 .team-photo-krishna { object-position: center 80%; }
 .team-photo-gaurav { object-position: center 92%; }
 .hidden { display: none !important; }
+.phone-only,
+.phone-bar,
+.deck-dots,
+.creds-toggle { display: none; }
 .photo-upload-btn { position: absolute; right: 16px; bottom: 16px; background: var(--white); color: var(--red); font-size: 12px; font-weight: 600; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
 
 .team-info {
@@ -1351,6 +1251,21 @@ body {
   }
 }
 
+@media (max-width: 768px) {
+  /* Slides up, but is never invisible: a fast fling can't leave a section blank */
+  .pop-reveal { opacity: 1; transform: translateY(34px) scale(0.97); }
+  .nd-story-card,
+  .nd-frame-card,
+  .eq-story-card,
+  .eq-frame-card,
+  .team-card,
+  .direct-contact-item,
+  .red-form {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
 @media (max-width: 640px) {
   .container { width: min(1180px, calc(100% - 32px)); }
   .nav-inner { height: 62px; gap: 10px; }
@@ -1361,18 +1276,14 @@ body {
   .nav-cta-group .btn-soft-red { display: none; }
   .nav-cta-group .btn-sm { padding: 8px 13px; font-size: 12px; }
 
-  .portal-track { height: 520vh; }
-  .road-stage-3d { perspective: 310px; }
-  .road-highway { width: 24vw; }
-  .road-ticks-l { left: 8px; }
-  .road-ticks-r { right: 8px; }
+  .portal-track { height: 340vh; height: 340svh; }
   .board-pop-tag { font-size: 9.5px; padding: 3.5px 9px; margin-left: 8px; margin-bottom: -9px; }
-  .board-card { width: min(142px, 34vw); }
-  .board-face { padding: 12px 10px 10px; border-radius: 10px; }
+  .board-card { width: min(144px, 35vw); }
+  .board-face { padding: 12px 10px 10px; border-radius: 10px; box-shadow: 0 4px 0 #7a0d0d, 0 10px 20px -6px rgba(24, 5, 5, 0.24); }
   .board-face strong { font-size: 14.5px; line-height: 1.15; }
   .board-sub { font-size: 8.5px; letter-spacing: 0.05em; margin-top: 3px; }
-  .board-post { width: 4px; height: 30px; }
-  .board-ground-shadow { width: 46px; height: 10px; }
+  .board-post { width: 4px; height: 28px; }
+  .board-ground-shadow { width: 44px; height: 10px; }
   .portal-welcome h1 { font-size: clamp(28px, 8.2vw, 40px); }
 
   .sec { padding: 64px 0; }
@@ -1403,3 +1314,204 @@ body {
   .field textarea { font-size: 16px; }
   .foot-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
+
+/* Visible keyboard focus */
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.field input:focus-visible,
+.field textarea:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+
+/* =========================================================
+   TOUCH: press feedback instead of hover effects that stick after a tap
+   ========================================================= */
+@media (hover: none) {
+  a, button, label, .reel-viewport { -webkit-tap-highlight-color: transparent; }
+  .pop-hover:hover { transform: none; }
+  .btn:active,
+  .pop-hover:active,
+  .f-chip:active,
+  .oob-tab:active { transform: scale(0.96); transition-duration: 0.1s; }
+  .reel-play-btn:hover { transform: translateX(-50%); }
+  .reel-play-btn:active { transform: translateX(-50%) scale(0.94); }
+}
+
+/* =========================================================
+   PHONE LAYOUT: swipe decks, tap-to-open panels, more breathing room
+   ========================================================= */
+@media (max-width: 768px) {
+  .desk-only { display: none; }
+  .phone-only { display: inline; }
+
+  .sec { padding: 88px 0; }
+  .sec-head { margin-bottom: 32px; }
+  .sec-title { font-size: clamp(36px, 10.4vw, 46px); margin: 16px 0; }
+  .sec-lead,
+  .oob-lead { font-size: 16.5px; }
+  .oob-grid > *,
+  .contact-grid > * { min-width: 0; } /* stops wide children pushing text off-screen */
+
+  /* Header keeps only logo + menu; the main action lives in the bottom bar */
+  .nav-cta-group .btn { display: none; }
+  .mobile-menu-btn { width: 46px; height: 44px; font-size: 18px; }
+  .mobile-nav-drawer { gap: 10px; padding: 16px 16px 20px; }
+  .mobile-nav-drawer a { min-height: 52px; font-size: 15px; }
+  .mobile-nav-drawer:not([hidden]) { animation: phoneOpen 0.28s var(--ease); }
+
+  .portal-sticky { cursor: pointer; }
+
+  /* --- Swipe decks (story, reels) --- */
+  .v-timeline,
+  .team-grid,
+  .horizontal-shelf {
+    --card: min(78vw, 330px);
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    margin-inline: calc(50% - 50vw);
+    padding: 10px calc(50vw - var(--card) / 2) 18px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .v-timeline::-webkit-scrollbar,
+  .team-grid::-webkit-scrollbar,
+  .horizontal-shelf::-webkit-scrollbar { display: none; }
+
+  .v-timeline > .v-item,
+  .team-grid > *,
+  .horizontal-shelf > * {
+    flex: 0 0 var(--card);
+    width: var(--card);
+    max-width: none;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+  .v-item .v-card,
+  .team-grid > *,
+  .horizontal-shelf > * {
+    opacity: 0.55;
+    transform: scale(0.93);
+    transition: transform 0.45s var(--pop), opacity 0.3s ease;
+  }
+  .v-timeline > .v-item { transform: none; } /* keeps the line unbroken between milestones */
+  .v-item.is-active .v-card,
+  .team-grid > .is-active,
+  .horizontal-shelf > .is-active { opacity: 1; transform: none; }
+  .deck-nudge { animation: deckNudge 1s var(--ease) 0.25s; }
+
+  .deck-dots { display: flex; justify-content: center; margin-top: 10px; }
+  .deck-dots button { display: grid; place-items: center; min-width: 32px; height: 44px; padding: 0 4px; border: 0; background: none; color: inherit; cursor: pointer; }
+  .deck-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: currentColor; opacity: 0.28; transition: width 0.3s var(--ease), opacity 0.3s ease; }
+  .deck-dots button[aria-current="true"]::before { width: 28px; opacity: 1; }
+  #story .deck-dots { color: var(--red); }
+
+  /* Story: the timeline runs left to right, lighting up as you swipe */
+  .v-spine-bg { display: none; }
+  .v-timeline > .v-item { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
+  .v-item::before { content: ""; position: absolute; top: 31px; left: -8px; right: -8px; height: 2px; background: var(--red-line-strong); }
+  .v-item.is-active::before { background: var(--red); }
+  .v-icon,
+  .v-item.in-view .v-icon:not(.v-icon-brand) { position: relative; width: 64px; height: 64px; background: var(--white); color: var(--red); border-color: var(--red-line-strong); transition: background 0.3s ease, color 0.3s ease, transform 0.45s var(--pop); }
+  .v-icon svg { width: 28px; height: 28px; }
+  .v-item.in-view .v-icon-brand,
+  .v-icon-brand { background: var(--red); border-color: var(--red); }
+  .v-item.is-active .v-icon:not(.v-icon-brand) { background: var(--red); color: var(--white); border-color: var(--red); }
+  .v-item.is-active .v-icon { transform: scale(1.1); }
+  .v-card { flex: 1; padding: 30px 26px 34px; border-radius: 24px; }
+  .v-card h3 { font-size: 28px; margin-bottom: 14px; }
+  .v-card p { font-size: 16px; }
+
+  /* Client worlds: reels come first, the write-up is the last card */
+  .h-arrows { display: none; }
+  .shelf-story-card { order: 9; justify-content: center; gap: 28px; padding: 34px 28px; }
+  .client-id-lockup { gap: 20px; }
+  .nd-kicker,
+  .eq-kicker { line-height: 1.6; margin-bottom: 10px; }
+  .nd-title,
+  .eq-title { font-size: 36px; margin-bottom: 14px; }
+  .nd-sub,
+  .eq-sub { font-size: 16px; }
+  .nd-btn,
+  .eq-btn { min-height: 46px; }
+  .reel-viewport { width: 100%; height: auto; max-height: none; aspect-ratio: 9 / 15.2; cursor: pointer; }
+  .reel-frame-head a { padding: 8px 0 8px 12px; }
+  .reel-play-btn { padding: 14px 26px; font-size: 15px; white-space: nowrap; }
+  .is-active .reel-play-btn,
+  .oob-frame-card .reel-play-btn { animation: playPulse 1.8s ease-out 0.4s 3; }
+
+  /* Out of the box */
+  .oob-grid { gap: 44px; }
+  .oob-switcher { padding: 20px; }
+  .oob-tabs { display: grid; grid-template-columns: 0.8fr 0.95fr 1.25fr; gap: 6px; overflow: visible; padding: 0; margin-bottom: 18px; }
+  .oob-tab { min-height: 44px; padding: 6px 4px; font-size: 13px; }
+  .oob-box { min-height: 8.3em; font-size: 16px; }
+  .oob-copy > .btn { width: 100%; min-height: 50px; }
+  .oob-frame-card { flex: 0 1 330px; }
+
+  /* Services: tap a pillar and it opens right there */
+  .srv-menu { gap: 12px; }
+  .srv-btn { min-height: 68px; padding: 18px 20px; }
+  .srv-btn strong { flex: 1; font-size: 17px; }
+  .srv-btn::after { content: "+"; font-size: 24px; line-height: 1; color: var(--red); transition: transform 0.3s var(--pop); }
+  .srv-btn[aria-expanded="true"] { background: var(--red); border-color: var(--red); color: var(--white); }
+  .srv-btn[aria-expanded="true"] span { color: var(--yellow); }
+  .srv-btn[aria-expanded="true"]::after { color: var(--yellow); transform: rotate(45deg); }
+  .srv-btn.active:not([aria-expanded="true"]) { background: var(--white); border-color: var(--red-line); }
+  .srv-detail { padding: 28px 24px; border-radius: 20px; animation: phoneOpen 0.36s var(--ease); }
+  .srv-detail h3 { line-height: 1.15; }
+  .srv-detail .btn { min-height: 50px; }
+
+  /* Founders: skills open on tap */
+  .team-grid { --card: min(84vw, 380px); }
+  .team-photo-slot { aspect-ratio: 1 / 1; }
+  #team .deck-dots { color: var(--red); }
+  .photo-upload-btn { display: none; }
+  .team-info { padding: 28px 24px 30px; }
+  .team-info h3 { font-size: 32px; }
+  .team-info p { font-size: 16px; }
+  .js .creds-toggle {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; min-height: 52px; padding: 0; border: 0; border-top: 1px solid var(--red-line-strong);
+    background: none; color: var(--red); font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer;
+  }
+  .creds-toggle .plus::before { content: "+"; display: block; font-size: 24px; line-height: 1; transition: transform 0.3s var(--pop); }
+  .creds-toggle[aria-expanded="true"] .plus::before { transform: rotate(45deg); }
+  .founder-creds { gap: 12px; padding: 8px 0 4px; border-top: 0; }
+  .founder-creds li { font-size: 15px; }
+  .js .creds-toggle[aria-expanded="false"] + .founder-creds { display: none; }
+  .creds-toggle[aria-expanded="true"] + .founder-creds { animation: phoneOpen 0.32s var(--ease); }
+  .founder-ig-link { min-height: 46px; }
+
+  /* Contact */
+  .contact-cta-row .btn { flex: 1 1 100%; min-height: 50px; }
+  .red-form { gap: 26px; }
+  .chip-row { gap: 10px; }
+  .f-chip { min-height: 44px; padding: 8px 16px; font-size: 14px; }
+  .red-form .btn-block { min-height: 52px; font-size: 15px; }
+
+  /* Bottom action bar */
+  .phone-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+    display: flex; gap: 10px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: var(--white);
+    border-top: 1px solid var(--red-line);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition: transform 0.4s var(--ease), visibility 0s linear 0.4s;
+  }
+  .phone-bar.visible { transform: none; visibility: visible; transition: transform 0.4s var(--ease), visibility 0s; }
+  .phone-bar .btn { min-height: 48px; padding: 10px 16px; font-size: 15px; white-space: nowrap; }
+  .phone-bar .btn-red { flex: 1; }
+
+  /* Road signs: bigger, readable type */
+  .board-card { width: min(160px, 40vw); }
+  .board-face { padding: 13px 11px 12px; }
+  .board-face strong { font-size: min(17px, 4.5vw); }
+  .board-sub { font-size: 10px; letter-spacing: 0.03em; }
+  .board-pop-tag { font-size: 11px; }
+}
+
+@keyframes phoneOpen { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes deckNudge { 0%, 100% { transform: none; } 45% { transform: translateX(-34px); } }
+@keyframes playPulse { 0% { box-shadow: 0 0 0 0 rgba(254, 254, 254, 0.75); } 70%, 100% { box-shadow: 0 0 0 20px rgba(254, 254, 254, 0); } }

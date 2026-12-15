@@ -2,13 +2,50 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Framatic Social — Enter the World of Framatic</title>
+  <link rel="icon" type="image/png" href="assets/logo_f_tight.png" />
   <meta name="description" content="Framatic Social is a Ranchi creative marketing agency by Krishna Khandelwal and Gaurav Bhagat — websites, reels, ads, and out-of-the-box marketing." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <!-- Fonts load without blocking first paint (the opening screen is the logo, not text) -->
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=Cinzel:wght@600&amp;family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Libre+Baskerville:wght@700&amp;family=Outfit:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=Cinzel:wght@600&amp;family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Libre+Baskerville:wght@700&amp;family=Outfit:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    <style>.pop-reveal { opacity: 1; transform: none; }</style>
+  </noscript>
+  <link rel="stylesheet" href="styles.css?v=6" />
+
+  <!-- Search + link previews (update these URLs if the site moves to its own domain) -->
+  <link rel="canonical" href="https://kkhandelwal373.github.io/framatic-social/" />
+  <meta name="theme-color" content="#af1616" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Framatic Social" />
+  <meta property="og:title" content="Framatic Social — Enter the World of Framatic" />
+  <meta property="og:description" content="Ranchi creative marketing agency — websites, reels, ads, and out-of-the-box marketing." />
+  <meta property="og:url" content="https://kkhandelwal373.github.io/framatic-social/" />
+  <meta property="og:image" content="https://kkhandelwal373.github.io/framatic-social/assets/logo_square.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="F.social logo" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Framatic Social",
+    "url": "https://kkhandelwal373.github.io/framatic-social/",
+    "image": "https://kkhandelwal373.github.io/framatic-social/assets/logo_square.png",
+    "description": "Ranchi creative marketing agency — websites, reels, ads, and out-of-the-box marketing.",
+    "telephone": "+91 91232 07959",
+    "email": "framaticsocial@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Ranchi", "addressRegion": "Jharkhand", "addressCountry": "IN" },
+    "founder": [
+      { "@type": "Person", "name": "Krishna Khandelwal" },
+      { "@type": "Person", "name": "Gaurav Bhagat" }
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- Delicate Top Scroll Progress Touch -->
@@ -21,7 +58,7 @@
     <div class="container nav-inner">
       <a href="#intro-portal" class="nav-brand" aria-label="Framatic Social Top">
         <span class="nav-logo-pill">
-          <img src="assets/logo_transparent.png" alt="F.social" class="nav-logo-img" />
+          <img src="assets/logo_transparent.png" alt="F.social" class="nav-logo-img" width="704" height="354" fetchpriority="low" decoding="async" />
         </span>
         <span class="brand-lock"><span class="bm-f">FRAMATIC</span><span class="bm-s">social</span></span>
       </a>
@@ -64,40 +101,84 @@
 
       <div id="logo-stage" class="logo-stage" aria-label="F.social Logo">
         <div id="logo-f-wrap" class="logo-f-wrap">
-          <img src="assets/logo_f_tight.png" alt="F." class="logo-f-img" />
+          <img src="assets/logo_f_tight.png" alt="F." class="logo-f-img" width="200" height="354" fetchpriority="high" />
         </div>
         <div id="logo-social-wrap" class="logo-social-wrap">
-          <img src="assets/logo_social_tight.png" alt="social" class="logo-social-img" />
+          <img src="assets/logo_social_tight.png" alt="social" class="logo-social-img" width="455" height="161" fetchpriority="high" />
         </div>
       </div>
 
       <div id="scroll-cue" class="scroll-cue">
-        <span>Scroll to enter the world of Framatic</span>
+        <span class="desk-only">Scroll to enter the world of Framatic</span><span class="phone-only">Tap or swipe up to enter</span>
         <div class="scroll-arrow">↓</div>
       </div>
 
-      <!-- Unified 3D Camera Space: Studio Floor Grid + Highway + 7 Road-Aligned Billboards -->
+      <!-- Unified Lightweight 3D Highway + SVG Perspective Floor Grid + 7 Road-Aligned Billboards -->
       <div id="portal-road" class="portal-road" aria-hidden="true">
         <div class="road-horizon">
           <div class="road-horizon-glow"></div>
           <div class="road-horizon-line"></div>
         </div>
 
-        <div class="road-stage-3d">
-          <div class="road-floor-plane">
-            <div id="floor-grid" class="floor-grid"></div>
-            <div class="road-highway">
-              <div class="road-surface"></div>
-              <div class="road-lane-sheen"></div>
-              <div class="road-curb road-curb-l"></div>
-              <div class="road-curb road-curb-r"></div>
-              <div id="road-ticks-l" class="road-ticks road-ticks-l"></div>
-              <div id="road-ticks-r" class="road-ticks road-ticks-r"></div>
-              <div id="road-dashes" class="road-dashes"></div>
-            </div>
-          </div>
-          <div class="road-horizon-mist"></div>
+        <svg id="road-svg" class="floor-grid-svg" viewBox="0 0 1200 500" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="floorFade" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fefefe" stop-opacity="1" />
+              <stop offset="16%" stop-color="#fbf6f4" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#f7ece8" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="asphaltGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#170505" />
+              <stop offset="28%" stop-color="#2f0b0b" />
+              <stop offset="50%" stop-color="#471616" />
+              <stop offset="72%" stop-color="#2f0b0b" />
+              <stop offset="100%" stop-color="#170505" />
+            </linearGradient>
+            <linearGradient id="curbGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FDDA57" stop-opacity="0.85" />
+              <stop offset="45%" stop-color="#AF1616" />
+              <stop offset="100%" stop-color="#efe0dc" />
+            </linearGradient>
+            <radialGradient id="roadGlow" cx="50%" cy="4%" r="48%">
+              <stop offset="0%" stop-color="#FDDA57" stop-opacity="0.45" />
+              <stop offset="42%" stop-color="#AF1616" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="#2f0b0b" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="horizonMist" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fefefe" stop-opacity="1" />
+              <stop offset="14%" stop-color="#fefefe" stop-opacity="0.72" />
+              <stop offset="30%" stop-color="#fefefe" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="500" fill="#fbf6f4" />
+          <g stroke="rgba(175, 22, 22, 0.11)" stroke-width="1.2">
+            <line x1="600" y1="0" x2="-400" y2="500" />
+            <line x1="600" y1="0" x2="-80" y2="500" />
+            <line x1="600" y1="0" x2="180" y2="500" />
+            <line x1="600" y1="0" x2="360" y2="500" />
+            <line x1="600" y1="0" x2="840" y2="500" />
+            <line x1="600" y1="0" x2="1020" y2="500" />
+            <line x1="600" y1="0" x2="1280" y2="500" />
+            <line x1="600" y1="0" x2="1600" y2="500" />
+            <line x1="0" y1="32" x2="1200" y2="32" />
+            <line x1="0" y1="78" x2="1200" y2="78" />
+            <line x1="0" y1="145" x2="1200" y2="145" />
+            <line x1="0" y1="240" x2="1200" y2="240" />
+            <line x1="0" y1="365" x2="1200" y2="365" />
+          </g>
+          <rect width="1200" height="500" fill="url(#floorFade)" />
 
+          <!-- Pure 2D Vector Perspective Highway (0 GPU texture overhead on mobile) -->
+          <polygon points="574,0 626,0 770,500 430,500" fill="url(#asphaltGrad)" />
+          <polygon points="574,0 626,0 770,500 430,500" fill="url(#roadGlow)" />
+          <polygon points="574,0 577,0 439,500 430,500" fill="url(#curbGrad)" />
+          <polygon points="623,0 626,0 770,500 761,500" fill="url(#curbGrad)" />
+          <g id="road-ticks-g" fill="rgba(254, 254, 254, 0.85)"></g>
+          <g id="road-dashes-g" fill="#FDDA57"></g>
+          <rect width="1200" height="500" fill="url(#horizonMist)" />
+        </svg>
+
+        <div class="road-stage-3d">
           <div id="road-boards" class="road-boards">
             <div class="road-board road-board-l" data-side="-1" data-start="0.18" data-end="0.41">
               <div class="board-3d">
@@ -227,7 +308,7 @@
           <h2 class="sec-title">
             How <span class="brand-inline"><span class="bm-f">FRAMATIC</span><span class="bm-s-gold">social</span></span> came to life.
           </h2>
-          <p class="sec-lead">Scroll down the timeline — each milestone pops open along the path.</p>
+          <p class="sec-lead"><span class="desk-only">Scroll down the timeline — each milestone pops open along the path.</span><span class="phone-only">Swipe through how we got here.</span></p>
         </div>
 
         <div id="v-timeline" class="v-timeline">
@@ -268,7 +349,7 @@
           <article class="v-item pop-reveal">
             <div class="v-node-col">
               <div class="v-icon v-icon-brand pop-hover" aria-hidden="true">
-                <img src="assets/logo_transparent.png" alt="F.social" class="tl-brand-logo" />
+                <img src="assets/logo_transparent.png" alt="F.social" class="tl-brand-logo" width="704" height="354" loading="lazy" decoding="async" />
               </div>
             </div>
             <div class="v-card v-card-red pop-hover">
@@ -323,7 +404,7 @@
           <div class="world-banner-inner">
             <div class="client-id-lockup">
               <div class="nd-logo-frame pop-hover">
-                <img src="assets/nav_durga_logo.jpg" alt="Nav Durga Creations Logo" />
+                <img src="assets/nav_durga_logo.jpg" alt="Nav Durga Creations Logo" width="150" height="150" loading="lazy" decoding="async" />
               </div>
               <div>
                 <span class="nd-kicker">Featured Work · Ethnic &amp; Bridal Fashion · Upper Bazar, Ranchi</span>
@@ -366,7 +447,7 @@
               <a href="https://www.instagram.com/share/BBg3djorgw" target="_blank" rel="noopener noreferrer">Open ↗</a>
             </div>
             <div class="reel-viewport" data-embed="https://www.instagram.com/reel/DftK1bpvdjO/embed/">
-              <img src="assets/reel_nd_1.jpg" alt="Royal Jodhpuri Collection Reel Cover" class="reel-cover-img" />
+              <img src="assets/reel_nd_1.jpg" alt="Royal Jodhpuri Collection Reel Cover" class="reel-cover-img" width="360" height="639" loading="lazy" decoding="async" />
               <button type="button" class="reel-play-btn nd-play-btn" aria-label="Play Royal Jodhpuri Reel">
                 <span class="play-tri">▶</span> Play Reel
               </button>
@@ -379,7 +460,7 @@
               <a href="https://www.instagram.com/share/BAVR6xp0b-" target="_blank" rel="noopener noreferrer">Open ↗</a>
             </div>
             <div class="reel-viewport" data-embed="https://www.instagram.com/reel/Dex8zHKPiuG/embed/">
-              <img src="assets/reel_nd_2.jpg" alt="Royal Sherwani Collection Reel Cover" class="reel-cover-img" />
+              <img src="assets/reel_nd_2.jpg" alt="Royal Sherwani Collection Reel Cover" class="reel-cover-img" width="360" height="639" loading="lazy" decoding="async" />
               <button type="button" class="reel-play-btn nd-play-btn" aria-label="Play Royal Sherwani Reel">
                 <span class="play-tri">▶</span> Play Reel
               </button>
@@ -396,13 +477,13 @@
       <div class="container">
         <div class="world-banner pop-reveal">
           <div class="eq-watermark-bg" aria-hidden="true">
-            <img src="assets/equity_watermark.png" alt="" class="eq-watermark-img" />
+            <img src="assets/equity_watermark.png" alt="" class="eq-watermark-img" width="340" height="273" loading="lazy" decoding="async" />
           </div>
 
           <div class="world-banner-inner">
             <div class="client-id-lockup">
               <div class="eq-logo-frame pop-hover">
-                <img src="assets/equity_logo_hi.webp" alt="Equity Classes Logo" />
+                <img src="assets/equity_logo_hi.webp" alt="Equity Classes Logo" width="360" height="360" loading="lazy" decoding="async" />
               </div>
               <div>
                 <span class="eq-kicker">Featured Work · CA &amp; CS Coaching · Lalpur, Ranchi</span>
@@ -445,7 +526,7 @@
               <a href="https://www.instagram.com/share/EPkogc978" target="_blank" rel="noopener noreferrer">Open ↗</a>
             </div>
             <div class="reel-viewport" data-embed="https://www.instagram.com/reel/DeHJN-wyCpR/embed/">
-              <img src="assets/reel_eq_1.jpg" alt="The Equity Story Reel Cover" class="reel-cover-img" />
+              <img src="assets/reel_eq_1.jpg" alt="The Equity Story Reel Cover" class="reel-cover-img" width="380" height="675" loading="lazy" decoding="async" />
               <button type="button" class="reel-play-btn eq-play-btn" aria-label="Play Equity Story Reel">
                 <span class="play-tri">▶</span> Play Reel
               </button>
@@ -458,7 +539,7 @@
               <a href="https://www.instagram.com/share/Dj0mzb0HL" target="_blank" rel="noopener noreferrer">Open ↗</a>
             </div>
             <div class="reel-viewport" data-embed="https://www.instagram.com/reel/DfPVGuNBei6/embed/">
-              <img src="assets/reel_eq_2.jpg" alt="CS Admissions Reel Cover" class="reel-cover-img" />
+              <img src="assets/reel_eq_2.jpg" alt="CS Admissions Reel Cover" class="reel-cover-img" width="380" height="676" loading="lazy" decoding="async" />
               <button type="button" class="reel-play-btn eq-play-btn" aria-label="Play CS Admissions Reel">
                 <span class="play-tri">▶</span> Play Reel
               </button>
@@ -471,7 +552,7 @@
               <a href="https://www.instagram.com/share/BAYmuaZJ9X" target="_blank" rel="noopener noreferrer">Open ↗</a>
             </div>
             <div class="reel-viewport" data-embed="https://www.instagram.com/reel/Det6KG1Bf9F/embed/">
-              <img src="assets/reel_eq_3.jpg" alt="CA All Levels Reel Cover" class="reel-cover-img" />
+              <img src="assets/reel_eq_3.jpg" alt="CA All Levels Reel Cover" class="reel-cover-img" width="380" height="674" loading="lazy" decoding="async" />
               <button type="button" class="reel-play-btn eq-play-btn" aria-label="Play CA Admissions Reel">
                 <span class="play-tri">▶</span> Play Reel
               </button>
@@ -492,10 +573,10 @@
           </p>
 
           <div class="oob-switcher">
-            <div class="oob-tabs">
-              <button type="button" class="oob-tab active" data-oob="idea">The Idea</button>
-              <button type="button" class="oob-tab" data-oob="exec">Execution</button>
-              <button type="button" class="oob-tab" data-oob="impact">Why It Worked</button>
+            <div class="oob-tabs" role="group" aria-label="Campaign details">
+              <button type="button" class="oob-tab active" data-oob="idea" aria-pressed="true">The Idea</button>
+              <button type="button" class="oob-tab" data-oob="exec" aria-pressed="false">Execution</button>
+              <button type="button" class="oob-tab" data-oob="impact" aria-pressed="false">Why It Worked</button>
             </div>
             <div id="oob-box" class="oob-box">
               “Iss Puja, sirf pandal nahi… apna future bhi explore karo!” — pairing Ranchi’s biggest cultural festival with a sharp, memorable student callout instead of generic coaching ads.
@@ -514,7 +595,7 @@
               <a href="https://www.instagram.com/share/DioOKJhm-" target="_blank" rel="noopener noreferrer">Open ↗</a>
             </div>
             <div class="reel-viewport" data-embed="https://www.instagram.com/reel/DeoxLMWyyN1/embed/">
-              <img src="assets/reel_oob.jpg" alt="Out of the Box Durga Puja Reel Cover" class="reel-cover-img" />
+              <img src="assets/reel_oob.jpg" alt="Out of the Box Durga Puja Reel Cover" class="reel-cover-img" width="380" height="674" loading="lazy" decoding="async" />
               <button type="button" class="reel-play-btn" aria-label="Play Out of the Box Reel">
                 <span class="play-tri">▶</span> Play Reel
               </button>
@@ -530,24 +611,24 @@
         <div class="sec-head pop-reveal">
           <span class="eyebrow"><span class="yellow-dot"></span> What We Provide</span>
           <h2 class="sec-title">Everything your brand needs — <span class="serif-italic">thoughtfully built.</span></h2>
-          <p class="sec-lead">Hover or click any pillar to explore how <span class="brand-inline"><span class="bm-f">FRAMATIC</span><span class="bm-s-gold">social</span></span> builds websites, reels, ads, and campaigns.</p>
+          <p class="sec-lead"><span class="desk-only">Hover or click</span><span class="phone-only">Tap</span> any pillar to explore how <span class="brand-inline"><span class="bm-f">FRAMATIC</span><span class="bm-s-gold">social</span></span> builds websites, reels, ads, and campaigns.</p>
         </div>
 
         <div class="services-interactive pop-reveal">
-          <div class="srv-menu" role="tablist" aria-label="Services">
-            <button type="button" class="srv-btn pop-hover active" data-srv="websites">
+          <div class="srv-menu" role="group" aria-label="Services">
+            <button type="button" class="srv-btn pop-hover active" data-srv="websites" aria-pressed="true">
               <span>01</span>
               <strong>Complete Websites</strong>
             </button>
-            <button type="button" class="srv-btn pop-hover" data-srv="reels">
+            <button type="button" class="srv-btn pop-hover" data-srv="reels" aria-pressed="false">
               <span>02</span>
               <strong>Reels &amp; Video Production</strong>
             </button>
-            <button type="button" class="srv-btn pop-hover" data-srv="ads">
+            <button type="button" class="srv-btn pop-hover" data-srv="ads" aria-pressed="false">
               <span>03</span>
               <strong>Performance &amp; Meta Ads</strong>
             </button>
-            <button type="button" class="srv-btn pop-hover" data-srv="campaigns">
+            <button type="button" class="srv-btn pop-hover" data-srv="campaigns" aria-pressed="false">
               <span>04</span>
               <strong>Out-of-the-Box Campaigns</strong>
             </button>
@@ -588,7 +669,7 @@
                 <span class="initials">KK</span>
                 <span class="photo-note">Krishna’s Portrait</span>
               </div>
-              <img id="krishna-img" src="assets/krishna_khandelwal.jpg" alt="Krishna Khandelwal" class="team-photo team-photo-krishna" />
+              <img id="krishna-img" src="assets/krishna_khandelwal.jpg" alt="Krishna Khandelwal" class="team-photo team-photo-krishna" width="460" height="819" loading="lazy" decoding="async" />
               <label class="photo-upload-btn" title="Replace Krishna's portrait">
                 <input type="file" accept="image/*" id="krishna-upload" hidden />
                 Change Photo
@@ -600,7 +681,8 @@
               <p>
                 Leads creative direction, storytelling hooks, edit rhythm, motion graphics, and sound design — turning ideas and shoots into high-retention brand assets.
               </p>
-              <ul class="founder-creds">
+              <button type="button" class="creds-toggle" aria-expanded="false" aria-controls="krishna-creds">What Krishna handles <span class="plus" aria-hidden="true"></span></button>
+              <ul class="founder-creds" id="krishna-creds">
                 <li>Creative Direction &amp; Brand Narrative Architecture</li>
                 <li>High-Retention Reel Editing, Motion Graphics &amp; Sound Design</li>
                 <li>Agency-Trained Market Strategist across Retail &amp; Education</li>
@@ -624,7 +706,7 @@
                 <span class="initials">GB</span>
                 <span class="photo-note">Gaurav’s Portrait</span>
               </div>
-              <img id="gaurav-img" src="assets/gaurav_bhagat.jpg" alt="Gaurav Bhagat" class="team-photo team-photo-gaurav" />
+              <img id="gaurav-img" src="assets/gaurav_bhagat.jpg" alt="Gaurav Bhagat" class="team-photo team-photo-gaurav" width="500" height="666" loading="lazy" decoding="async" />
               <label class="photo-upload-btn" title="Replace Gaurav's portrait">
                 <input type="file" accept="image/*" id="gaurav-upload" hidden />
                 Change Photo
@@ -636,7 +718,8 @@
               <p>
                 Directs camera movement, studio and outdoor lighting, framing, and on-location visual execution across every Ranchi shoot.
               </p>
-              <ul class="founder-creds">
+              <button type="button" class="creds-toggle" aria-expanded="false" aria-controls="gaurav-creds">What Gaurav handles <span class="plus" aria-hidden="true"></span></button>
+              <ul class="founder-creds" id="gaurav-creds">
                 <li>Commercial Cinematography &amp; Studio Lighting Setup</li>
                 <li>Gimbal Choreography, Lookbook &amp; Campus Visual Framing</li>
                 <li>End-to-End On-Location Production &amp; Color Workflow</li>
@@ -697,11 +780,11 @@
           <div class="field">
             <span class="field-lbl">What do you want us to build?</span>
             <div class="chip-row" role="group" aria-label="Services">
-              <button type="button" class="f-chip active" data-val="Complete Website + Reels + Ads">Complete Package</button>
-              <button type="button" class="f-chip" data-val="Reels & Video Production">Reels &amp; Video</button>
-              <button type="button" class="f-chip" data-val="Complete Website">Website</button>
-              <button type="button" class="f-chip" data-val="Performance Ads">Ads</button>
-              <button type="button" class="f-chip" data-val="Out-of-the-Box Campaign">Out-of-the-Box</button>
+              <button type="button" class="f-chip active" data-val="Complete Website + Reels + Ads" aria-pressed="true">Complete Package</button>
+              <button type="button" class="f-chip" data-val="Reels & Video Production" aria-pressed="false">Reels &amp; Video</button>
+              <button type="button" class="f-chip" data-val="Complete Website" aria-pressed="false">Website</button>
+              <button type="button" class="f-chip" data-val="Performance Ads" aria-pressed="false">Ads</button>
+              <button type="button" class="f-chip" data-val="Out-of-the-Box Campaign" aria-pressed="false">Out-of-the-Box</button>
             </div>
           </div>
 
@@ -724,12 +807,18 @@
   <footer class="site-footer">
     <div class="container foot-inner">
       <div class="foot-brand">
-        <img src="assets/logo_transparent.png" alt="F.social" class="foot-logo" />
+        <img src="assets/logo_transparent.png" alt="F.social" class="foot-logo" width="704" height="354" loading="lazy" decoding="async" />
       </div>
       <span>+91 91232 07959 · framaticsocial@gmail.com · Ranchi, Jharkhand</span>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <!-- Phone-only quick actions, within thumb reach -->
+  <div id="phone-bar" class="phone-bar">
+    <a href="https://wa.me/919123207959" target="_blank" rel="noopener noreferrer" class="btn btn-soft-red">WhatsApp</a>
+    <a href="#contact" class="btn btn-red">Start a project →</a>
+  </div>
+
+  <script src="app.js?v=6"></script>
 </body>
 </html>
