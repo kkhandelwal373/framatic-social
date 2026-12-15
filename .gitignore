@@ -1,0 +1,4 @@
+_slide_previews/
+__pycache__/
+*.pyc
+build_assets_and_deck.py
