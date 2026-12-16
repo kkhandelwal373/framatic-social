@@ -25,6 +25,18 @@
   --eq-violet: #6232ad;
   --eq-amber: #efb85b;
   --eq-line: rgba(98, 50, 173, 0.18);
+
+  /* Ranchi Car Bazar World — Automotive Pearl-Slate & Crimson */
+  --rcb-ink: #1e1314;
+  --rcb-red: #b81d1d;
+  --rcb-amber: #ff9c38;
+  --rcb-line: rgba(184, 29, 29, 0.18);
+
+  /* Ramoji Resort World — Champagne Ivory & Burnished Gold */
+  --ramoji-espresso: #261d14;
+  --ramoji-gold: #9a6719;
+  --ramoji-gold-bright: #eec772;
+  --ramoji-line: rgba(154, 103, 25, 0.2);
 }
 
 *, *::before, *::after {
@@ -161,7 +173,10 @@ body {
 .nav-logo-img { height: 20px; width: auto; display: block; }
 .nav-links { display: flex; align-items: center; gap: 20px; }
 .nav-links a { text-decoration: none; font-size: 13px; font-weight: 500; color: var(--muted); transition: color 0.2s ease, transform 0.25s var(--pop); }
-.nav-links a:hover { color: var(--red); transform: scale(1.06); }
+.nav-links a:hover,
+.nav-links a.is-current { color: var(--red); }
+.nav-links a:hover { transform: scale(1.06); }
+.nav-links a.is-current { font-weight: 600; }
 .nav-cta-group { display: flex; align-items: center; gap: 8px; }
 
 .mobile-menu-btn {
@@ -777,6 +792,10 @@ body {
 
 .eq-arrow { border-color: var(--eq-line); color: var(--eq-purple); }
 .eq-arrow:hover { background: var(--eq-purple); color: var(--white); }
+.rcb-arrow { border-color: var(--rcb-line); color: var(--rcb-ink); }
+.rcb-arrow:hover { background: var(--rcb-red); border-color: var(--rcb-red); color: var(--white); }
+.ramoji-arrow { border-color: var(--ramoji-line); color: var(--ramoji-espresso); }
+.ramoji-arrow:hover { background: var(--ramoji-gold); border-color: var(--ramoji-gold); color: var(--white); }
 
 .horizontal-shelf {
   display: flex;
@@ -851,6 +870,8 @@ body {
 .reel-play-btn:hover { transform: translateX(-50%) scale(1.08); background: var(--red); color: var(--white); }
 .nd-play-btn:hover { background: var(--nd-plum); color: var(--white); }
 .eq-play-btn:hover { background: var(--eq-purple); color: var(--white); }
+.rcb-play-btn:hover { background: var(--rcb-red); color: var(--white); }
+.ramoji-play-btn:hover { background: var(--ramoji-espresso); color: var(--ramoji-gold-bright); }
 
 .reel-viewport iframe { width: 100%; height: 100%; border: 0; display: block; }
 
@@ -882,7 +903,9 @@ body {
 .client-id-lockup { display: flex; align-items: center; gap: 22px; max-width: 760px; }
 
 .nd-logo-frame,
-.eq-logo-frame {
+.eq-logo-frame,
+.rcb-logo-frame,
+.ramoji-logo-frame {
   width: 88px;
   height: 88px;
   flex-shrink: 0;
@@ -893,8 +916,12 @@ body {
 
 .nd-logo-frame { border: 2px solid var(--nd-rose); }
 .eq-logo-frame { border: 2px solid var(--eq-violet); padding: 4px; }
+.rcb-logo-frame { border: 2px solid var(--rcb-red); background: #140b0c; }
+.ramoji-logo-frame { border: 2px solid var(--ramoji-gold); background: #100e0c; }
 .nd-logo-frame img,
-.eq-logo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
+.eq-logo-frame img,
+.rcb-logo-frame img,
+.ramoji-logo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
 
 .nd-kicker { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--nd-rose); margin-bottom: 6px; }
 .nd-title { margin: 0 0 8px; font-family: "Cinzel", "Cormorant Garamond", Georgia, serif; font-size: clamp(32px, 3.8vw, 48px); font-weight: 600; line-height: 1.08; color: var(--nd-plum); }
@@ -1001,6 +1028,191 @@ body {
   border-bottom: 1px solid rgba(98, 50, 173, 0.14);
 }
 .eq-frame-head a { color: var(--eq-violet); }
+
+/* --- HOME BRIDGE TO FULL CLIENTS PAGE --- */
+.clients-bridge {
+  display: flex;
+  justify-content: center;
+  margin-top: 34px;
+}
+
+/* --- CLIENTS PAGE HERO & QUICK JUMP BAR --- */
+.clients-hero {
+  padding: 130px 0 64px;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(175, 22, 22, 0.08), transparent 46%),
+    radial-gradient(circle at 86% 24%, rgba(253, 218, 87, 0.22), transparent 44%),
+    linear-gradient(180deg, #fff9f8 0%, #fefefe 100%);
+  border-bottom: 1px solid var(--red-line);
+}
+
+.clients-hero-title {
+  margin: 14px 0;
+  font-size: clamp(38px, 5.2vw, 62px);
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+  max-width: 780px;
+}
+
+.clients-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--red-line-strong);
+  box-shadow: 0 8px 20px -12px rgba(34, 11, 11, 0.14);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.jump-pill:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+
+.clients-page .sec[id] { scroll-margin-top: 72px; }
+
+/* --- WORLD 3: RANCHI CAR BAZAR (Automotive Pearl-Slate & Crimson Glass) --- */
+.world-rcb {
+  position: relative;
+  background:
+    repeating-linear-gradient(-24deg, rgba(184, 29, 29, 0.025) 0 1px, transparent 1px 28px),
+    radial-gradient(circle at 14% 26%, rgba(255, 156, 56, 0.18), transparent 44%),
+    radial-gradient(circle at 84% 22%, rgba(184, 29, 29, 0.16), transparent 44%),
+    linear-gradient(180deg, #f6f4f5 0%, #ece7ea 100%);
+  color: var(--rcb-ink);
+  border-bottom: 1px solid var(--rcb-line);
+  overflow: hidden;
+}
+
+.rcb-emblem-bg {
+  position: absolute;
+  right: 0;
+  top: -28px;
+  width: 220px;
+  opacity: 0.11;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.rcb-kicker { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rcb-red); margin-bottom: 6px; }
+.rcb-title { margin: 0 0 8px; font-family: "Barlow Condensed", "Plus Jakarta Sans", sans-serif; font-size: clamp(36px, 4.4vw, 54px); font-weight: 800; line-height: 1.02; letter-spacing: 0.02em; text-transform: uppercase; color: var(--rcb-ink); }
+.rcb-sub { margin: 0; font-size: 15px; color: #544244; max-width: 600px; }
+.rcb-btn { display: inline-flex; align-items: center; padding: 11px 22px; border-radius: 999px; background: var(--rcb-ink); color: var(--white); text-decoration: none; font-size: 13px; font-weight: 600; }
+.rcb-btn:hover { background: var(--rcb-red); }
+
+.rcb-story-card {
+  background: rgba(30, 19, 20, 0.86);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid rgba(255, 194, 158, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 18px 42px -12px rgba(30, 19, 20, 0.32);
+  color: var(--white);
+}
+.rcb-pill { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rcb-amber); margin-bottom: 14px; }
+.rcb-story-card h3 { margin: 0 0 14px; font-family: "Barlow Condensed", "Plus Jakarta Sans", sans-serif; font-size: 30px; line-height: 1.12; letter-spacing: 0.01em; }
+.rcb-story-card p { margin: 0; font-size: 15px; color: rgba(254, 254, 254, 0.88); }
+.rcb-card-footer { padding-top: 18px; border-top: 1px solid rgba(254, 254, 254, 0.2); font-size: 12px; color: var(--rcb-amber); }
+
+.rcb-frame-card {
+  background: rgba(255, 255, 255, 0.54);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 18px 42px -12px rgba(30, 19, 20, 0.18);
+}
+.rcb-frame-head {
+  background: rgba(249, 244, 245, 0.72);
+  color: var(--rcb-ink);
+  border-bottom: 1px solid rgba(184, 29, 29, 0.14);
+}
+.rcb-frame-head a { color: var(--rcb-red); }
+
+/* --- WORLD 4: RAMOJI RESORT & RESTAURANT (Champagne Ivory & Gold Glass) --- */
+.world-ramoji {
+  position: relative;
+  background:
+    radial-gradient(circle at 16% 24%, rgba(238, 199, 114, 0.42), transparent 46%),
+    radial-gradient(circle at 86% 24%, rgba(214, 174, 96, 0.36), transparent 46%),
+    linear-gradient(180deg, #fdfaf2 0%, #f5ebd4 100%);
+  color: var(--ramoji-espresso);
+  border-bottom: 1px solid var(--ramoji-line);
+  overflow: hidden;
+}
+
+.ramoji-crest-bg {
+  position: absolute;
+  right: 0;
+  top: -26px;
+  width: 210px;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ramoji-kicker { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ramoji-gold); margin-bottom: 6px; }
+.ramoji-title { margin: 0 0 8px; font-family: "Cormorant Garamond", "Cinzel", Georgia, serif; font-size: clamp(34px, 4.2vw, 50px); font-weight: 600; line-height: 1.06; color: var(--ramoji-espresso); }
+.ramoji-sub { margin: 0; font-size: 15px; color: #5c4a35; max-width: 600px; }
+.ramoji-btn { display: inline-flex; align-items: center; padding: 11px 22px; border-radius: 999px; background: var(--ramoji-espresso); color: var(--ramoji-gold-bright); text-decoration: none; font-size: 13px; font-weight: 600; }
+.ramoji-btn:hover { background: var(--ramoji-gold); color: var(--white); }
+
+.ramoji-story-card {
+  background: rgba(38, 29, 20, 0.84);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid rgba(238, 199, 114, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 18px 42px -12px rgba(38, 29, 20, 0.28);
+  color: var(--white);
+}
+.ramoji-pill { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ramoji-gold-bright); margin-bottom: 14px; }
+.ramoji-story-card h3 { margin: 0 0 14px; font-family: "Cormorant Garamond", "Cinzel", serif; font-size: 30px; line-height: 1.15; }
+.ramoji-story-card p { margin: 0; font-size: 15px; color: rgba(254, 254, 254, 0.88); }
+.ramoji-card-footer { padding-top: 18px; border-top: 1px solid rgba(254, 254, 254, 0.2); font-size: 12px; color: var(--ramoji-gold-bright); }
+
+.ramoji-frame-card {
+  background: rgba(255, 251, 242, 0.56);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 18px 42px -12px rgba(105, 72, 20, 0.18);
+}
+.ramoji-frame-head {
+  background: rgba(252, 246, 232, 0.72);
+  color: var(--ramoji-espresso);
+  border-bottom: 1px solid rgba(154, 103, 25, 0.16);
+}
+.ramoji-frame-head a { color: var(--ramoji-gold); }
+
+/* --- CLIENTS PAGE BOTTOM CTA --- */
+.clients-cta-band {
+  padding: 72px 0;
+  background: var(--white);
+  text-align: center;
+}
+.clients-cta-band h2 {
+  margin: 10px 0 18px;
+  font-size: clamp(28px, 3.6vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+.clients-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
 
 /* =========================================================
    ACT 4: OUT OF THE BOX MARKETING
@@ -1278,6 +1490,10 @@ body {
   .nd-frame-card,
   .eq-story-card,
   .eq-frame-card,
+  .rcb-story-card,
+  .rcb-frame-card,
+  .ramoji-story-card,
+  .ramoji-frame-card,
   .team-card,
   .direct-contact-item,
   .red-form {
@@ -1316,9 +1532,13 @@ body {
   .v-card { padding: 20px 18px; border-radius: 16px; }
 
   .nd-lotus-bg,
-  .eq-watermark-bg { width: 138px; top: -18px; }
+  .eq-watermark-bg,
+  .rcb-emblem-bg,
+  .ramoji-crest-bg { width: 138px; top: -18px; }
   .nd-logo-frame,
-  .eq-logo-frame { width: 64px; height: 64px; }
+  .eq-logo-frame,
+  .rcb-logo-frame,
+  .ramoji-logo-frame { width: 64px; height: 64px; }
   .world-banner { margin-bottom: 24px; }
   .world-controls { width: 100%; justify-content: space-between; }
   .shelf-story-card,
@@ -1364,6 +1584,8 @@ body {
   /* Skip offscreen section layout & paint on mobile until near viewport */
   #nav-durga,
   #equity,
+  #ranchi-car-bazar,
+  #ramoji-resort,
   #out-of-box,
   #services,
   #team,
@@ -1371,6 +1593,11 @@ body {
     content-visibility: auto;
     contain-intrinsic-size: auto 760px;
   }
+
+  .clients-hero { padding: 108px 0 44px; }
+  .clients-jump-bar { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .clients-jump-bar::-webkit-scrollbar { display: none; }
+  .jump-pill { white-space: nowrap; flex-shrink: 0; }
 
   .sec { padding: 88px 0; }
   .sec-head { margin-bottom: 32px; }
@@ -1459,6 +1686,8 @@ body {
   #story .deck-dots { color: var(--red); }
   #nav-durga .deck-dots { color: var(--nd-rose); }
   #equity .deck-dots { color: var(--eq-purple); }
+  #ranchi-car-bazar .deck-dots { color: var(--rcb-red); }
+  #ramoji-resort .deck-dots { color: var(--ramoji-gold); }
 
   /* Story: the timeline runs left to right, lighting up as you swipe */
   .v-spine-bg { display: none; }
@@ -1481,13 +1710,21 @@ body {
   .shelf-story-card { order: 9; justify-content: center; gap: 28px; padding: 34px 28px; }
   .client-id-lockup { gap: 20px; }
   .nd-kicker,
-  .eq-kicker { line-height: 1.6; margin-bottom: 10px; }
+  .eq-kicker,
+  .rcb-kicker,
+  .ramoji-kicker { line-height: 1.6; margin-bottom: 10px; }
   .nd-title,
-  .eq-title { font-size: 36px; margin-bottom: 14px; }
+  .eq-title,
+  .rcb-title,
+  .ramoji-title { font-size: 34px; margin-bottom: 14px; }
   .nd-sub,
-  .eq-sub { font-size: 16px; }
+  .eq-sub,
+  .rcb-sub,
+  .ramoji-sub { font-size: 16px; }
   .nd-btn,
-  .eq-btn { min-height: 46px; }
+  .eq-btn,
+  .rcb-btn,
+  .ramoji-btn { min-height: 46px; }
   .reel-viewport { width: 100%; height: auto; max-height: none; aspect-ratio: 9 / 15.2; cursor: pointer; }
   .reel-frame-head a { padding: 8px 0 8px 12px; }
   .reel-play-btn { padding: 14px 26px; font-size: 15px; white-space: nowrap; }

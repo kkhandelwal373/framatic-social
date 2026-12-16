@@ -143,6 +143,9 @@
       if (nav) nav.classList.toggle("visible", pastIntro);
       // The bar steps aside once the contact section itself is on screen
       if (phoneBar) phoneBar.classList.toggle("visible", pastIntro && y + geo.winH * 0.7 < geo.contactTop);
+    } else {
+      if (nav) nav.classList.add("visible");
+      if (phoneBar) phoneBar.classList.add("visible");
     }
 
     // 2. Straight Vertical Timeline Spine Fill following Scroll
@@ -308,6 +311,7 @@
   updateScroll();
 
   document.querySelector(".nav-brand")?.addEventListener("click", (e) => {
+    if (!portalTrack) return;
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
@@ -389,6 +393,8 @@
   wireDeck(vTimeline, "Our story");
   wireDeck(document.getElementById("nd-shelf"), "Nav Durga reels");
   wireDeck(document.getElementById("eq-shelf"), "Equity Classes reels");
+  wireDeck(document.getElementById("rcb-shelf"), "Ranchi Car Bazar reels");
+  wireDeck(document.getElementById("ramoji-shelf"), "Ramoji Resort reels");
   wireDeck(document.querySelector(".team-grid"), "Founders");
 
   // 4. Horizontal Reel Shelf Controls
