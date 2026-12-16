@@ -1497,9 +1497,22 @@ body {
   .team-card,
   .direct-contact-item,
   .red-form {
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 20px -10px rgba(34, 11, 11, 0.15);
   }
+  .v-card,
+  .team-card,
+  .direct-contact-item { background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(253, 245, 245, 0.86) 100%); }
+  .v-card-red { background: linear-gradient(155deg, rgba(175, 22, 22, 0.96) 0%, rgba(132, 14, 14, 0.92) 100%); }
+  .nd-frame-card { background: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 236, 245, 0.84) 100%); }
+  .nd-story-card { background: linear-gradient(155deg, rgba(124, 24, 52, 0.94) 0%, rgba(92, 16, 38, 0.9) 100%); }
+  .eq-frame-card { background: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(242, 234, 255, 0.84) 100%); }
+  .eq-story-card { background: linear-gradient(155deg, rgba(66, 30, 114, 0.94) 0%, rgba(46, 18, 84, 0.9) 100%); }
+  .rcb-frame-card { background: linear-gradient(155deg, rgba(255, 255, 255, 0.93) 0%, rgba(245, 238, 240, 0.85) 100%); }
+  .rcb-story-card { background: linear-gradient(155deg, rgba(38, 22, 24, 0.94) 0%, rgba(24, 14, 15, 0.92) 100%); }
+  .ramoji-frame-card { background: linear-gradient(155deg, rgba(255, 253, 247, 0.93) 0%, rgba(248, 238, 214, 0.85) 100%); }
+  .ramoji-story-card { background: linear-gradient(155deg, rgba(46, 34, 22, 0.94) 0%, rgba(30, 22, 14, 0.92) 100%); }
 }
 
 @media (max-width: 640px) {
@@ -1581,6 +1594,14 @@ body {
   .desk-only { display: none; }
   .phone-only { display: inline; }
 
+  /* Skip full-viewport blur passes & URL-bar dvh reflows during mobile touch scroll */
+  .site-nav { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(254, 254, 254, 0.98); }
+  .portal-sticky { height: 100svh; }
+  .road-stage-3d { perspective: none; }
+  .board-ground-shadow { display: none; }
+  .portal-welcome { will-change: transform, opacity; filter: none !important; }
+  .pop-reveal { opacity: 1; transform: translateY(18px); transition: transform 0.36s var(--ease); }
+
   /* Skip offscreen section layout & paint on mobile until near viewport */
   #nav-durga,
   #equity,
@@ -1643,14 +1664,14 @@ body {
     width: var(--card);
     max-width: none;
     scroll-snap-align: center;
-    scroll-snap-stop: always;
+    scroll-snap-stop: normal;
   }
   .v-item .v-card,
   .team-grid > *,
   .horizontal-shelf > * {
     opacity: 0.88;
     transform: scale(0.94);
-    transition: transform 0.45s var(--pop), opacity 0.3s ease, box-shadow 0.35s ease;
+    transition: transform 0.32s var(--ease), opacity 0.25s ease;
   }
   .v-timeline > .v-item { transform: none; } /* keeps the line unbroken between milestones */
   .v-item.is-active .v-card,

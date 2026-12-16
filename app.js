@@ -88,6 +88,7 @@
   const geo = { winH: 0, viewW: 0, viewH: 0, docH: 0, trackTop: 0, trackH: 0, tlTop: 0, tlH: 0, contactTop: Infinity };
   let pendingPops = [];
   let lastRaw = -1;
+  let lastRoadRaw = -1;
 
   function measure() {
     const y = window.scrollY;
@@ -173,15 +174,18 @@
 
       if (scrollCue) scrollCue.style.opacity = Math.max(0, 1 - raw * 9).toFixed(3);
 
-      const scale = 1 + Math.pow(raw, 1.35) * 48;
+      const scale = 1 + Math.pow(raw, 1.35) * (geo.viewW <= 768 ? 16 : 48);
+      const fOp = raw > 0.36 ? Math.max(0, 1 - (raw - 0.36) / 0.12) : 1;
       fWrap.style.transform = `scale(${scale.toFixed(3)})`;
+      fWrap.style.opacity = fOp.toFixed(3);
+      fWrap.style.visibility = fOp > 0.005 ? "visible" : "hidden";
+      socialWrap.style.visibility = socFade > 0.005 ? "visible" : "hidden";
 
       const veilOp = Math.min(1, Math.max(0, (raw - 0.14) / 0.16));
       if (whiteVeil) whiteVeil.style.opacity = veilOp.toFixed(3);
 
       const bgWhiteMix = Math.min(1, Math.max(0, (raw - 0.22) / 0.18));
       redBg.style.opacity = (1 - bgWhiteMix).toFixed(3);
-      fWrap.style.opacity = (raw > 0.36 ? Math.max(0, 1 - (raw - 0.36) / 0.12) : 1).toFixed(3);
 
       // Unified 3D road stage emerges as F. opens up
       if (portalRoad) {
@@ -197,17 +201,20 @@
         }
         portalRoad.style.opacity = Math.min(1, Math.max(0, rOp)).toFixed(3);
       }
-      // Scroll SVG perspective dashes + ticks smoothly along highway
-      updateRoadSvg((raw * 9) % 1);
+      // Scroll SVG perspective dashes + ticks only while the road is visible
+      if (raw > 0.155 && raw < 0.985 && Math.abs(raw - lastRoadRaw) >= 0.0025) {
+        lastRoadRaw = raw;
+        updateRoadSvg((raw * 9) % 1);
+      }
 
-      // 7 roadside boards: clean projected positioning along highway curbs (no Z-fighting on mobile)
+      // 7 roadside boards: true horizon-converging projection on both mobile and desktop
       const vw = geo.viewW;
       const isMobile = vw <= 768;
-      const boardX = isMobile ? vw * 0.305 : Math.min(vw * 0.31, 335);
-      const zStart = isMobile ? -520 : -820;
-      const zSpan = isMobile ? 510 : 960;
-      const maxTilt = isMobile ? 0 : 14;
-      const camD = isMobile ? 340 : 420;
+      const boardX = isMobile ? vw * 0.305 : Math.min(vw * 0.295, 345);
+      const zStart = isMobile ? -520 : -720;
+      const zSpan = isMobile ? 510 : 880;
+      const maxTilt = isMobile ? 0 : 12;
+      const camD = isMobile ? 340 : 380;
       const floorH = viewH * 0.53;
       roadBoards.forEach((b) => {
         const { el, side } = b;
@@ -225,18 +232,18 @@
         bOp = Math.min(1, Math.max(0, bOp));
 
         const zPos = zStart + Math.pow(u, 1.25) * zSpan;
+        const proj = camD / Math.max(120, camD - zPos);
+        const px = side * boardX * proj;
+        const py = -(1 - proj) * floorH;
         el.style.opacity = bOp.toFixed(3);
         el.style.zIndex = String(10 + Math.round(u * 30));
 
         if (isMobile) {
-          const proj = camD / Math.max(120, camD - zPos);
-          const px = side * boardX * proj;
-          const py = -(1 - proj) * floorH;
           const skew = side * 3.5; // tilts inner road edge up cleanly along horizon without 3D Z bugs
           el.style.transform = `translate3d(calc(-50% + ${px.toFixed(1)}px), ${py.toFixed(1)}px, 0px) scale(${proj.toFixed(3)}) skewY(${skew}deg)`;
         } else {
           const tiltY = side * -maxTilt;
-          el.style.transform = `translate3d(calc(-50% + ${(side * boardX).toFixed(1)}px), 0px, ${zPos.toFixed(1)}px) rotateY(${tiltY}deg)`;
+          el.style.transform = `translate3d(calc(-50% + ${px.toFixed(1)}px), ${py.toFixed(1)}px, 0px) scale(${proj.toFixed(3)}) perspective(720px) rotateY(${tiltY}deg)`;
         }
       });
 
@@ -265,13 +272,18 @@
       }
     } else {
       fWrap.style.opacity = "1";
+      fWrap.style.visibility = "visible";
       fWrap.style.transform = "";
       socialWrap.style.opacity = "1";
+      socialWrap.style.visibility = "visible";
       socialWrap.style.transform = "";
       if (scrollCue) scrollCue.style.opacity = "1";
       if (whiteVeil) whiteVeil.style.opacity = "0";
       if (portalRoad) portalRoad.style.opacity = "0";
-      updateRoadSvg(0);
+      if (lastRoadRaw !== 0) {
+        lastRoadRaw = 0;
+        updateRoadSvg(0);
+      }
       roadBoards.forEach(hideBoard);
       redBg.style.opacity = "1";
       if (welcome) {
@@ -297,6 +309,8 @@
     });
   }
   function remeasure() {
+    // Mobile browser address bars resize height on scroll; skip reflows unless width changed or near top
+    if (phone.matches && window.scrollY > 40 && Math.abs(window.innerWidth - geo.viewW) <= 1) return;
     needsMeasure = true;
     requestUpdate();
   }
@@ -305,7 +319,6 @@
   if ("ResizeObserver" in window) {
     const geoObs = new ResizeObserver(remeasure);
     geoObs.observe(document.body);
-    if (portalSticky) geoObs.observe(portalSticky);
   }
   measure();
   updateScroll();
@@ -367,15 +380,26 @@
 
     // The first card is centred at scrollLeft 0, so each card's offset from it is its resting position
     let current = 0;
+    let offsets = [];
+    let deckTick = false;
+    function syncOffsets() {
+      offsets = cards.map((c) => c.offsetLeft - cards[0].offsetLeft);
+    }
+    window.addEventListener("resize", () => { offsets = []; }, { passive: true });
     scroller.addEventListener(
       "scroll",
       () => {
-        if (!phone.matches) return;
-        const distance = (c) => Math.abs(c.offsetLeft - cards[0].offsetLeft - scroller.scrollLeft);
-        const nearest = cards.reduce((best, c, n) => (distance(c) < distance(cards[best]) ? n : best), 0);
-        if (nearest === current) return;
-        current = nearest;
-        activate(cards[nearest]);
+        if (!phone.matches || deckTick) return;
+        deckTick = true;
+        requestAnimationFrame(() => {
+          deckTick = false;
+          if (!offsets.length || (cards.length > 1 && offsets[1] === 0)) syncOffsets();
+          const x = scroller.scrollLeft;
+          const nearest = offsets.reduce((best, off, n) => (Math.abs(off - x) < Math.abs(offsets[best] - x) ? n : best), 0);
+          if (nearest === current) return;
+          current = nearest;
+          activate(cards[nearest]);
+        });
       },
       { passive: true }
     );
@@ -453,18 +477,8 @@
 
   // 7. Interactive Services Explorer (hover + click!)
   const SERVICES = {
-    websites: {
-      tag: "01 · Digital Home",
-      title: "Complete Interactive Websites",
-      desc: "Custom-designed, fast, interactive websites built to turn visitors into enquiries — crafted from scratch with your brand personality, never generic templates.",
-      bullets: [
-        "Custom interactive UI & scroll storytelling",
-        "Mobile-first speed & soothing typography",
-        "Direct WhatsApp / inquiry & reel integrations",
-      ],
-    },
     reels: {
-      tag: "02 · Content Engine",
+      tag: "01 · Content Engine",
       title: "Reels & Video Production",
       desc: "From first hook to final sound mix — Gaurav shoots it cleanly on set and Krishna cuts it with tight rhythm, motion graphics, and retention pacing.",
       bullets: [
@@ -474,13 +488,23 @@
       ],
     },
     ads: {
-      tag: "03 · Paid Growth",
+      tag: "02 · Paid Growth",
       title: "Performance & Meta Ads",
       desc: "Creatives built specifically to convert — pairing sharp hooks with targeted Meta ad variants for admissions, retail footfall, and brand launches.",
       bullets: [
         "Multiple hook variations for A/B testing",
         "Offer-led reels built for Instagram & Facebook Ads",
         "Creative iteration based on real response",
+      ],
+    },
+    websites: {
+      tag: "03 · Digital Home",
+      title: "Complete Interactive Websites",
+      desc: "Custom-designed, fast, interactive websites built to turn visitors into enquiries — crafted from scratch with your brand personality, never generic templates.",
+      bullets: [
+        "Custom interactive UI & scroll storytelling",
+        "Mobile-first speed & soothing typography",
+        "Direct WhatsApp / inquiry & reel integrations",
       ],
     },
     campaigns: {
