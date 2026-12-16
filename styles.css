@@ -1770,7 +1770,7 @@ body {
   .srv-btn[aria-expanded="true"] span { color: var(--yellow); }
   .srv-btn[aria-expanded="true"]::after { color: var(--yellow); transform: rotate(45deg); }
   .srv-btn.active:not([aria-expanded="true"]) { background: var(--white); border-color: var(--red-line); }
-  .srv-detail { padding: 28px 24px; border-radius: 20px; animation: phoneOpen 0.36s var(--ease); }
+  .srv-detail { padding: 22px 20px; gap: 18px; border-radius: 20px; animation: phoneOpen 0.36s var(--ease); }
   .srv-detail h3 { line-height: 1.15; }
   .srv-detail .btn { min-height: 50px; }
 

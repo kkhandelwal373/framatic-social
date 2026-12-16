@@ -553,7 +553,7 @@
     const shift = btn.getBoundingClientRect().top - before;
     if (shift) window.scrollBy({ top: shift, behavior: "instant" });
     // If the opened panel runs off the bottom, glide the pillar up under the header
-    if (!closing && srvDetail.getBoundingClientRect().bottom > geo.winH - 80) {
+    if (!closing && srvDetail.getBoundingClientRect().bottom > geo.winH - 96) {
       window.scrollBy({ top: btn.getBoundingClientRect().top - 84, behavior: "smooth" });
     }
   }
