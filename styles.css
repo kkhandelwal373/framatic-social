@@ -617,6 +617,13 @@ body {
 /* =========================================================
    STRAIGHT-LINE VERTICAL TIMELINE WITH LOGOS
    ========================================================= */
+#story {
+  background:
+    radial-gradient(circle at 18% 42%, rgba(175, 22, 22, 0.085), transparent 44%),
+    radial-gradient(circle at 82% 72%, rgba(253, 218, 87, 0.16), transparent 46%),
+    var(--white);
+}
+
 .v-timeline {
   position: relative;
   display: grid;
@@ -685,8 +692,11 @@ body {
 }
 
 .v-card {
-  background: var(--tint);
-  border: 1px solid var(--red-line);
+  background: rgba(255, 248, 246, 0.62);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 18px 40px -12px rgba(175, 22, 22, 0.16);
   border-radius: 20px;
   padding: 28px 32px;
 }
@@ -696,8 +706,11 @@ body {
 }
 
 .v-card-red {
-  background: var(--red);
-  border-color: var(--red);
+  background: rgba(175, 22, 22, 0.82);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border-color: rgba(255, 226, 226, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 18px 40px -10px rgba(175, 22, 22, 0.30);
   color: var(--white);
 }
 
@@ -901,10 +914,11 @@ body {
 }
 
 .nd-story-card {
-  background: rgba(110, 20, 45, 0.84);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border: 1px solid rgba(255, 214, 231, 0.36);
+  background: rgba(110, 20, 45, 0.78);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid rgba(255, 214, 231, 0.44);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 18px 42px -12px rgba(110, 20, 45, 0.28);
   color: var(--white);
 }
 .nd-pill { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #ffd57e; margin-bottom: 14px; }
@@ -912,10 +926,11 @@ body {
 .nd-story-card p { margin: 0; font-size: 15px; color: rgba(254, 254, 254, 0.88); }
 .nd-lotus-footer { padding-top: 18px; border-top: 1px solid rgba(254, 254, 254, 0.2); font-size: 12px; color: #ffd57e; }
 .nd-frame-card {
-  background: rgba(255, 245, 249, 0.52);
-  backdrop-filter: blur(24px) saturate(165%);
-  -webkit-backdrop-filter: blur(24px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.78);
+  background: rgba(255, 242, 248, 0.44);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 18px 42px -12px rgba(110, 20, 45, 0.22);
 }
 .nd-frame-head {
   background: rgba(255, 240, 246, 0.58);
@@ -962,10 +977,11 @@ body {
 .eq-btn { display: inline-flex; align-items: center; padding: 11px 22px; border-radius: 999px; background: var(--eq-purple); color: var(--white); text-decoration: none; font-size: 13px; font-weight: 600; }
 .eq-btn:hover { background: var(--eq-violet); }
 .eq-story-card {
-  background: rgba(56, 24, 99, 0.84);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border: 1px solid rgba(226, 208, 255, 0.36);
+  background: rgba(56, 24, 99, 0.78);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid rgba(226, 208, 255, 0.44);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 18px 42px -12px rgba(56, 24, 99, 0.28);
   color: var(--white);
 }
 .eq-pill { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--eq-amber); margin-bottom: 14px; }
@@ -973,10 +989,11 @@ body {
 .eq-story-card p { margin: 0; font-size: 15px; color: rgba(254, 254, 254, 0.88); }
 .eq-card-footer { padding-top: 18px; border-top: 1px solid rgba(254, 254, 254, 0.2); font-size: 12px; color: var(--eq-amber); }
 .eq-frame-card {
-  background: rgba(245, 240, 255, 0.52);
-  backdrop-filter: blur(24px) saturate(165%);
-  -webkit-backdrop-filter: blur(24px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.78);
+  background: rgba(244, 238, 255, 0.44);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 18px 42px -12px rgba(56, 24, 99, 0.22);
 }
 .eq-frame-head {
   background: rgba(242, 235, 255, 0.58);
@@ -1069,10 +1086,11 @@ body {
 .team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
 
 .team-card {
-  background: rgba(255, 236, 236, 0.56);
-  backdrop-filter: blur(24px) saturate(155%);
-  -webkit-backdrop-filter: blur(24px) saturate(155%);
-  border: 1px solid rgba(175, 22, 22, 0.22);
+  background: rgba(255, 236, 236, 0.48);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 18px 42px -12px rgba(175, 22, 22, 0.20);
   border-radius: 24px;
   overflow: hidden;
   display: flex;
@@ -1254,6 +1272,8 @@ body {
 @media (max-width: 768px) {
   /* Slides up, but is never invisible: a fast fling can't leave a section blank */
   .pop-reveal { opacity: 1; transform: translateY(34px) scale(0.97); }
+  .v-card,
+  .v-card-red,
   .nd-story-card,
   .nd-frame-card,
   .eq-story-card,
@@ -1261,8 +1281,8 @@ body {
   .team-card,
   .direct-contact-item,
   .red-form {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
   }
 }
 
@@ -1362,12 +1382,12 @@ body {
   .v-timeline,
   .team-grid,
   .horizontal-shelf {
-    --card: min(78vw, 330px);
+    --card: min(72vw, 300px);
     display: flex;
     align-items: stretch;
     gap: 14px;
     margin-inline: calc(50% - 50vw);
-    padding: 10px calc(50vw - var(--card) / 2) 18px;
+    padding: 12px calc(50vw - var(--card) / 2) 22px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
@@ -1389,9 +1409,9 @@ body {
   .v-item .v-card,
   .team-grid > *,
   .horizontal-shelf > * {
-    opacity: 0.55;
-    transform: scale(0.93);
-    transition: transform 0.45s var(--pop), opacity 0.3s ease;
+    opacity: 0.88;
+    transform: scale(0.94);
+    transition: transform 0.45s var(--pop), opacity 0.3s ease, box-shadow 0.35s ease;
   }
   .v-timeline > .v-item { transform: none; } /* keeps the line unbroken between milestones */
   .v-item.is-active .v-card,
@@ -1399,11 +1419,36 @@ body {
   .horizontal-shelf > .is-active { opacity: 1; transform: none; }
   .deck-nudge { animation: deckNudge 1s var(--ease) 0.25s; }
 
-  .deck-dots { display: flex; justify-content: center; margin-top: 10px; }
-  .deck-dots button { display: grid; place-items: center; min-width: 32px; height: 44px; padding: 0 4px; border: 0; background: none; color: inherit; cursor: pointer; }
-  .deck-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: currentColor; opacity: 0.28; transition: width 0.3s var(--ease), opacity 0.3s ease; }
-  .deck-dots button[aria-current="true"]::before { width: 28px; opacity: 1; }
+  .deck-dots {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    margin: 10px auto 0;
+    padding: 0 12px 0 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 10px 24px -10px rgba(34, 11, 11, 0.16);
+  }
+  .deck-dots::after {
+    content: "SWIPE →";
+    margin-left: 6px;
+    padding-left: 10px;
+    border-left: 1px solid rgba(34, 11, 11, 0.12);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    opacity: 0.82;
+    white-space: nowrap;
+  }
+  .deck-dots button { display: grid; place-items: center; min-width: 28px; height: 38px; padding: 0 3px; border: 0; background: none; color: inherit; cursor: pointer; }
+  .deck-dots button::before { content: ""; width: 7px; height: 7px; border-radius: 999px; background: currentColor; opacity: 0.28; transition: width 0.3s var(--ease), opacity 0.3s ease; }
+  .deck-dots button[aria-current="true"]::before { width: 24px; opacity: 1; }
   #story .deck-dots { color: var(--red); }
+  #nav-durga .deck-dots { color: var(--nd-rose); }
+  #equity .deck-dots { color: var(--eq-purple); }
 
   /* Story: the timeline runs left to right, lighting up as you swipe */
   .v-spine-bg { display: none; }
@@ -1462,7 +1507,7 @@ body {
   .srv-detail .btn { min-height: 50px; }
 
   /* Founders: skills open on tap */
-  .team-grid { --card: min(84vw, 380px); }
+  .team-grid { --card: min(74vw, 320px); }
   .team-photo-slot { aspect-ratio: 1 / 1; }
   #team .deck-dots { color: var(--red); }
   .photo-upload-btn { display: none; }
