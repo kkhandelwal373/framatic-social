@@ -83,6 +83,161 @@
   }
   updateRoadSvg(0);
 
+  // Opening: the full name FRAMATIC, then "social" slides in and squeezes RAMATIC into the dot of F.
+  // Drawn in the logo's own units (the F is 354 tall with a 72 wide stem).
+  let introAnims = [];
+  let introParts = [];
+
+  function endIntro() {
+    if (!introAnims.length) return;
+    introAnims.forEach((a) => a.cancel());
+    introParts.forEach((el) => el.remove());
+    introAnims = [];
+    introParts = [];
+    document.getElementById("logo-dot").style.opacity = "";
+  }
+
+  function playIntro() {
+    const root = document.documentElement;
+    const stage = document.getElementById("logo-stage");
+    const dot = document.getElementById("logo-dot");
+    if (!stage || !dot || !socialWrap || location.hash || window.scrollY > 10 || !stage.animate) {
+      root.classList.remove("intro-wait");
+      return;
+    }
+
+    const R = [168, "M0 0H92Q168 0 168 74V122Q168 172 134 188Q166 202 166 250V354H96V250Q96 222 72 222V354H0ZM72 62V164H78Q98 164 98 144V82Q98 62 78 62Z"];
+    const A = [186, "M50 0H136L186 354H114L107 290H79L72 354H0ZM93 96L84 226H102Z"];
+    const M = [226, "M0 0H88L113 190L138 0H226V354H158V130L130 354H96L68 130V354H0Z"];
+    const T = [156, "M0 0H156V70H114V354H42V70H0Z"];
+    const I = [72, "M0 0H72V354H0Z"];
+    const C = [164, "M164 132V82Q164 0 82 0Q0 0 0 82V272Q0 354 82 354Q164 354 164 272V218H96V268Q96 292 84 292Q72 292 72 268V86Q72 62 84 62Q96 62 96 86V132Z"];
+    const GAPS = [14, 14, 14, -12, 14, 14, 0]; // space after each letter; the T tucks in over the A
+    const START = 156;
+    const letters = [R, A, M, A, T, I, C].map(([w, d]) => {
+      const svg = document.createElementNS(SVG_NS, "svg");
+      svg.setAttribute("viewBox", `0 0 ${w} 354`);
+      svg.setAttribute("class", "intro-l");
+      svg.style.setProperty("--w", w);
+      const p = document.createElementNS(SVG_NS, "path");
+      p.setAttribute("d", d);
+      p.setAttribute("fill-rule", "evenodd");
+      svg.append(p);
+      fWrap.append(svg);
+      return { w, svg };
+    });
+    const ball = document.createElement("div");
+    ball.className = "intro-ball";
+    fWrap.append(ball);
+    introParts = [...letters.map((l) => l.svg), ball];
+    dot.style.opacity = "0";
+
+    const natural = letters.reduce((sum, l, i) => sum + l.w + GAPS[i], 0);
+    const full = START + natural;
+    const fBox = fWrap.getBoundingClientRect();
+    const u = fBox.width / 200;
+    const stageW = stage.getBoundingClientRect().width;
+    const socialAt = (socialWrap.getBoundingClientRect().left - fBox.left) / u; // where "social" belongs
+    const vw = window.innerWidth;
+    const zoom = Math.min(vw - 40, 960) / (full * u); // the long word fits the screen, the short logo sits at full size
+
+    const HIT = 1000; // "social" touches the C
+    const SHUT = 1780; // nothing left to squeeze
+    const END = 2450;
+    const clamp = (x) => Math.min(1, Math.max(0, x));
+    const part = (t, a, b) => clamp((t - a) / (b - a));
+    const smooth = (x) => x * x * (3 - 2 * x);
+    const back = (x) => 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2);
+    const mix = (a, b, x) => a + (b - a) * x;
+
+    // Left edge of "social": rushes in, meets resistance, then crushes everything up against the F
+    function pushAt(t) {
+      if (t < HIT) return full + (vw / (zoom * u)) * (1 - Math.pow(part(t, HIT - 360, HIT), 1.5));
+      if (t < SHUT) {
+        const x = part(t, HIT, SHUT);
+        const q = x < 0.32 ? 0.15 * (1 - Math.pow(1 - x / 0.32, 2)) : 0.15 + 0.85 * Math.pow((x - 0.32) / 0.68, 2);
+        return mix(full, 200, q);
+      }
+      return mix(200, socialAt, back(part(t, SHUT, SHUT + 420)));
+    }
+
+    // How far each letter is crushed (0..1) for a given overall squeeze; the C gives way first
+    const least = 44 / natural;
+    const crush = (s, i) => smooth(clamp(s * 1.9 - (0.9 * (letters.length - 1 - i)) / (letters.length - 1)));
+    const widthOf = (s) => letters.reduce((sum, l, i) => sum + (l.w + GAPS[i]) * mix(1, least, crush(s, i)), 0);
+    function squeezeFor(room) {
+      let lo = 0;
+      let hi = 1;
+      for (let n = 0; n < 18; n++) {
+        const mid = (lo + hi) / 2;
+        if (widthOf(mid) > room) lo = mid;
+        else hi = mid;
+      }
+      return hi;
+    }
+
+    const STEPS = 120;
+    const kf = { stage: [], f: [], social: [], ball: [], l: letters.map(() => []) };
+    for (let n = 0; n <= STEPS; n++) {
+      const t = (n / STEPS) * END;
+      const offset = n / STEPS;
+      const edge = pushAt(t);
+      const squeezed = part(t, HIT, SHUT);
+      const camera = t < SHUT ? smooth(clamp((full - edge) / (full - 200))) : 1; // moves only as fast as the word shrinks
+
+      const k = mix(zoom * mix(1.05, 1, 1 - Math.pow(1 - part(t, 0, 620), 3)), 1, camera);
+      const cx = mix((stageW - full * u * k) / 2, 0, camera);
+      const cy = (-354 * u * (1 - k)) / 2;
+      kf.stage.push({ offset, transform: `translate(${cx.toFixed(2)}px, ${cy.toFixed(2)}px) scale(${k.toFixed(4)})` });
+
+      // The F is knocked back when the squeeze hits home
+      const knock = Math.sin(Math.PI * Math.pow(part(t, SHUT - 60, SHUT + 300), 0.55));
+      kf.f.push({ offset, transform: `translateX(${(-11 * knock * u).toFixed(2)}px) rotate(${(-3.2 * knock).toFixed(2)}deg)` });
+
+      const strain = Math.sin(Math.PI * squeezed) * 0.06;
+      kf.social.push({ offset, transformOrigin: "0 100%", transform: `translateX(${((edge - socialAt) * u).toFixed(2)}px) scale(${(1 - strain).toFixed(4)}, ${(1 + strain).toFixed(4)})` });
+
+      const s = t < HIT ? 0 : squeezeFor(edge - START);
+      let x = START;
+      letters.forEach((l, i) => {
+        const c = crush(s, i);
+        const sx = mix(1, least, c);
+        const buckle = Math.sin(Math.PI * c) * (i % 2 ? 7 : -7);
+        kf.l[i].push({
+          offset,
+          opacity: t < SHUT ? 1 : 0,
+          transform: `translateX(${(x * u).toFixed(2)}px) scale(${sx.toFixed(4)}, ${(1 + 0.14 * c).toFixed(4)}) skewX(${buckle.toFixed(2)}deg)`,
+        });
+        x += (l.w + GAPS[i]) * sx;
+      });
+
+      // What is left is a tall sliver: it drops, splats, hops and settles as the dot
+      const drop = Math.pow(part(t, SHUT, SHUT + 190), 1.8);
+      const after = part(t, SHUT + 190, END);
+      const wobble = after > 0 ? Math.cos(after * Math.PI * 3) * Math.pow(1 - after, 2) : 0;
+      const bw = after > 0 ? 1 + 0.5 * wobble : mix(0.95, 1.5, drop);
+      const bh = after > 0 ? 1 - 0.42 * wobble : mix(8.17, 0.58, drop);
+      const hop = after > 0 ? -26 * Math.sin(Math.PI * clamp(after * 1.7)) * (1 - after) : 0;
+      kf.ball.push({
+        offset,
+        opacity: t < SHUT ? 0 : 1,
+        borderRadius: `${mix(6, 50, drop).toFixed(1)}% / ${mix(1, 50, drop).toFixed(1)}%`,
+        transform: `translateY(${((mix(7.8, 0, after) + hop) * u).toFixed(2)}px) scale(${bw.toFixed(3)}, ${bh.toFixed(3)})`,
+      });
+    }
+
+    const timing = { duration: END, fill: "both", easing: "linear" };
+    introAnims = [
+      stage.animate(kf.stage, timing),
+      fWrap.querySelector(".logo-f-img").animate(kf.f, timing),
+      socialWrap.animate(kf.social, timing),
+      ball.animate(kf.ball, timing),
+      ...letters.map((l, i) => l.svg.animate(kf.l[i], timing)),
+    ];
+    introAnims[0].onfinish = endIntro;
+    root.classList.remove("intro-wait");
+  }
+
   // Page geometry is measured only when it can change (resize, fonts, images), so scroll
   // frames just write styles and never force the browser to recalculate layout.
   const geo = { winH: 0, viewW: 0, viewH: 0, docH: 0, trackTop: 0, trackH: 0, tlTop: 0, tlH: 0, contactTop: Infinity };
@@ -165,8 +320,8 @@
 
   function renderPortal(raw, viewH) {
     if (raw > 0.005) {
-      fWrap.style.animation = "none";
-      socialWrap.style.animation = "none";
+      endIntro();
+      if (scrollCue) scrollCue.style.animation = "none"; // a finished animation would override the fade-out below
 
       const socFade = Math.max(0, 1 - raw * 7.5);
       socialWrap.style.opacity = socFade.toFixed(3);
@@ -322,6 +477,7 @@
   }
   measure();
   updateScroll();
+  playIntro();
 
   document.querySelector(".nav-brand")?.addEventListener("click", (e) => {
     if (!portalTrack) return;
@@ -377,6 +533,8 @@
     });
     scroller.after(dots);
     activate(cards[0]);
+    // --d: how many cards away from centre, so CSS can turn each one in 3D as you swipe
+    cards.forEach((c, i) => c.style.setProperty("--d", String(Math.min(i, 1))));
 
     // The first card is centred at scrollLeft 0, so each card's offset from it is its resting position
     let current = 0;
@@ -395,6 +553,11 @@
           deckTick = false;
           if (!offsets.length || (cards.length > 1 && offsets[1] === 0)) syncOffsets();
           const x = scroller.scrollLeft;
+          const pitch = offsets[1] || 1;
+          cards.forEach((c, n) => {
+            const d = Math.max(-1, Math.min(1, (offsets[n] - x) / pitch));
+            c.style.setProperty("--d", d.toFixed(3));
+          });
           const nearest = offsets.reduce((best, off, n) => (Math.abs(off - x) < Math.abs(offsets[best] - x) ? n : best), 0);
           if (nearest === current) return;
           current = nearest;
@@ -478,7 +641,7 @@
   // 7. Interactive Services Explorer (hover + click!)
   const SERVICES = {
     reels: {
-      tag: "01 · Content Engine",
+      tag: "Content engine",
       title: "Reels & Video Production",
       desc: "From first hook to final sound mix — Gaurav shoots it cleanly on set and Krishna cuts it with tight rhythm, motion graphics, and retention pacing.",
       bullets: [
@@ -488,7 +651,7 @@
       ],
     },
     ads: {
-      tag: "02 · Paid Growth",
+      tag: "Paid growth",
       title: "Performance & Meta Ads",
       desc: "Creatives built specifically to convert — pairing sharp hooks with targeted Meta ad variants for admissions, retail footfall, and brand launches.",
       bullets: [
@@ -498,7 +661,7 @@
       ],
     },
     websites: {
-      tag: "03 · Digital Home",
+      tag: "Digital home",
       title: "Complete Interactive Websites",
       desc: "Custom-designed, fast, interactive websites built to turn visitors into enquiries — crafted from scratch with your brand personality, never generic templates.",
       bullets: [
@@ -508,7 +671,7 @@
       ],
     },
     campaigns: {
-      tag: "04 · Beyond the Studio",
+      tag: "Beyond the studio",
       title: "Out-of-the-Box Campaigns",
       desc: "When normal posts blend in, we take your brand into Ranchi’s streets, festivals, and real-world moments to spark genuine conversation.",
       bullets: [
@@ -528,7 +691,12 @@
   function selectService(btn) {
     const k = btn.getAttribute("data-srv");
     const data = SERVICES[k];
-    if (!data) return;
+    if (!data || (!phone.matches && btn.classList.contains("active"))) return;
+    if (!phone.matches && srvDetail) {
+      srvDetail.classList.remove("swap");
+      void srvDetail.offsetWidth; // restarts the swing-in
+      srvDetail.classList.add("swap");
+    }
     setActive(srvBtns, btn);
     if (phone.matches) srvBtns.forEach((b) => b.removeAttribute("aria-pressed"));
     if (srvTag) srvTag.textContent = data.tag;
@@ -638,7 +806,64 @@
     }
   });
 
-  // 10. Mobile Navigation Drawer
+  // 10. Depth: glass tilts towards the cursor and a soft light follows it (mouse only)
+  function followPointer(el, write, clear) {
+    let frame = 0;
+    let at = null;
+    el.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" || phone.matches) return;
+      at = e;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (at) write(at, el.getBoundingClientRect());
+      });
+    });
+    el.addEventListener("pointerleave", () => {
+      at = null;
+      clear();
+    });
+  }
+
+  document
+    .querySelectorAll(".v-card, .horizontal-shelf > *, .srv-detail, .oob-switcher, .oob-stage, .team-card, .direct-contact-item, .jump-pill, .red-form")
+    .forEach((el) => {
+      const st = el.style;
+      followPointer(
+        el,
+        (e, box) => {
+          const x = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width));
+          const y = Math.min(1, Math.max(0, (e.clientY - box.top) / box.height));
+          const max = Math.min(13, Math.max(3, 4200 / box.width)); // wide slabs turn less
+          el.classList.add("is-tilting");
+          st.setProperty("--ry", `${((x - 0.5) * 2 * max).toFixed(2)}deg`);
+          st.setProperty("--ex", `${((0.5 - x) * 12).toFixed(1)}px`); // the slab's visible side wall
+          st.setProperty("--rx", `${((0.5 - y) * 2 * Math.min(max, 8)).toFixed(2)}deg`);
+          st.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+          st.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+        },
+        () => {
+          el.classList.remove("is-tilting");
+          st.removeProperty("--rx");
+          st.removeProperty("--ry");
+          st.removeProperty("--ex");
+        }
+      );
+    });
+
+  document.querySelectorAll(".sec, .clients-hero").forEach((el) => {
+    followPointer(
+      el,
+      (e, box) => {
+        el.classList.add("is-lit");
+        el.style.setProperty("--lx", `${Math.round(e.clientX - box.left)}px`);
+        el.style.setProperty("--ly", `${Math.round(e.clientY - box.top)}px`);
+      },
+      () => el.classList.remove("is-lit")
+    );
+  });
+
+  // 11. Mobile Navigation Drawer
   const mobileBtn = document.getElementById("mobile-menu-btn");
   const mobileDrawer = document.getElementById("mobile-nav-drawer");
   mobileBtn?.addEventListener("click", () => {

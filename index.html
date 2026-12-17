@@ -6,15 +6,22 @@
   <title>Framatic Social — Enter the World of Framatic</title>
   <link rel="icon" type="image/png" href="assets/logo_f_tight.png" />
   <meta name="description" content="Framatic Social is a Ranchi creative marketing agency by Krishna Khandelwal and Gaurav Bhagat — websites, reels, ads, and out-of-the-box marketing." />
+  <script>
+    // Holds the logo back until app.js starts the opening animation (or 2.5s, if app.js never arrives)
+    if (!location.hash) {
+      document.documentElement.classList.add("intro-wait");
+      setTimeout(() => document.documentElement.classList.remove("intro-wait"), 2500);
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <!-- Fonts load without blocking first paint (the opening screen is the logo, not text) -->
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=Cinzel:wght@600&amp;family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Libre+Baskerville:wght@700&amp;family=Outfit:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=Cinzel:wght@600&amp;family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Libre+Baskerville:wght@700&amp;family=Outfit:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=Cinzel:wght@600&amp;family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Libre+Baskerville:wght@700&amp;family=Outfit:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=Cinzel:wght@600&amp;family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Libre+Baskerville:wght@700&amp;family=Outfit:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
     <style>.pop-reveal { opacity: 1; transform: none; }</style>
   </noscript>
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 
   <!-- Search + link previews (update these URLs if the site moves to its own domain) -->
   <link rel="canonical" href="https://framatic-social.vercel.app/" />
@@ -58,7 +65,7 @@
     <div class="container nav-inner">
       <a href="#intro-portal" class="nav-brand" aria-label="Framatic Social Top">
         <span class="nav-logo-pill">
-          <img src="assets/logo_transparent.png" alt="F.social" class="nav-logo-img" width="704" height="354" fetchpriority="low" decoding="async" />
+          <img src="assets/logo_f_tight.png" alt="" class="nav-logo-img" width="200" height="354" fetchpriority="low" decoding="async" />
         </span>
         <span class="brand-lock"><span class="bm-f">FRAMATIC</span><span class="bm-s">social</span></span>
       </a>
@@ -74,7 +81,7 @@
       <div class="nav-cta-group">
         <a href="Framatic_Social_Portfolio_Deck.pdf" download class="btn btn-soft-red btn-sm">PDF Deck ↓</a>
         <a href="#contact" class="btn btn-red btn-sm">Work With Us</a>
-        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false"></button>
       </div>
     </div>
 
@@ -97,12 +104,15 @@
       <div id="portal-red-bg" class="portal-red-bg"></div>
       <div id="portal-white-veil" class="portal-white-veil"></div>
 
-      <div id="logo-stage" class="logo-stage" aria-label="F.social Logo">
+      <div id="logo-stage" class="logo-stage" role="img" aria-label="Framatic Social">
         <div id="logo-f-wrap" class="logo-f-wrap">
-          <img src="assets/logo_f_tight.png" alt="F." class="logo-f-img" width="200" height="354" fetchpriority="high" />
+          <svg class="logo-f-img" viewBox="0 0 200 354" aria-hidden="true">
+            <path d="M0 0H142V70H72V125H139V194H72V354H0Z" fill="#fefefe" />
+            <circle id="logo-dot" cx="175.5" cy="321.5" r="24.7" fill="#fefefe" />
+          </svg>
         </div>
         <div id="logo-social-wrap" class="logo-social-wrap">
-          <img src="assets/logo_social_tight.png" alt="social" class="logo-social-img" width="455" height="161" fetchpriority="high" />
+          <img src="assets/logo_social_tight.png" alt="" class="logo-social-img" width="455" height="161" fetchpriority="high" />
         </div>
       </div>
 
@@ -306,7 +316,7 @@
           <h2 class="sec-title">
             How <span class="brand-inline"><span class="bm-f">FRAMATIC</span><span class="bm-s-gold">social</span></span> came to life.
           </h2>
-          <p class="sec-lead"><span class="desk-only">Scroll down the timeline — each milestone pops open along the path.</span><span class="phone-only">Swipe through how we got here.</span></p>
+          <p class="sec-lead"><span class="desk-only">From a college hobby to a studio of our own.</span><span class="phone-only">Swipe through how we got here.</span></p>
         </div>
 
         <div id="v-timeline" class="v-timeline">
@@ -378,10 +388,10 @@
          ACT 3A: BESPOKE WORLD OF NAV DURGA CREATIONS
          (Completely Separate Section · Lotus Emblem · Side-by-Side Reels)
          ========================================================= -->
-    <section id="nav-durga" class="sec world-navdurga">
+    <section id="nav-durga" class="sec world world-navdurga">
       <div class="container">
         <div class="world-banner pop-reveal">
-          <div class="nd-lotus-bg" aria-hidden="true">
+          <div class="w-emblem" aria-hidden="true">
             <svg viewBox="0 0 160 110" class="lotus-svg">
               <defs>
                 <linearGradient id="lotusGrad" x1="0%" y1="100%" x2="100%" y2="0%">
@@ -401,21 +411,21 @@
 
           <div class="world-banner-inner">
             <div class="client-id-lockup">
-              <div class="nd-logo-frame pop-hover">
+              <div class="w-logo-frame">
                 <img src="assets/nav_durga_logo.webp" alt="Nav Durga Creations Logo" width="150" height="150" loading="lazy" decoding="async" />
               </div>
               <div>
-                <span class="nd-kicker">Featured Work · Ethnic &amp; Bridal Fashion · Upper Bazar, Ranchi</span>
-                <h2 class="nd-title">Nav Durga Creations</h2>
-                <p class="nd-sub">
+                <span class="w-kicker">Featured Work · Ethnic &amp; Bridal Fashion · Upper Bazar, Ranchi</span>
+                <h2 class="w-title">Nav Durga Creations</h2>
+                <p class="w-sub">
                   Regal ethnic fashion, Jodhpuri tailoring, and wedding sherwanis — captured in warm, royal tones tailored to their showroom heritage.
                 </p>
               </div>
             </div>
 
             <div class="world-controls">
-              <a href="https://www.instagram.com/navdurgacreations.11/reels/" target="_blank" rel="noopener noreferrer" class="nd-btn pop-hover">
-                @navdurgacreations.11 ↗
+              <a href="https://www.instagram.com/navdurgacreations.11/reels/" target="_blank" rel="noopener noreferrer" class="w-link">
+                @navdurgacreations.11 ↗︎
               </a>
               <div class="h-arrows">
                 <button type="button" class="h-arrow pop-hover" data-scroll-target="nd-shelf" data-dir="-1" aria-label="Scroll left">←</button>
@@ -426,40 +436,40 @@
         </div>
 
         <div id="nd-shelf" class="horizontal-shelf pop-reveal">
-          <div class="shelf-story-card nd-story-card pop-hover">
+          <div class="shelf-story-card pop-hover">
             <div class="shelf-story-top">
-              <span class="nd-pill">One of Our Best Works</span>
+              <span class="w-pill">One of Our Best Works</span>
               <h3>A royal world built around their craft.</h3>
               <p>
                 We turned Nav Durga Creations’ Upper Bazar showroom pieces into cinema-lit reels that spoke to grooms and families across Ranchi.
               </p>
             </div>
-            <div class="nd-lotus-footer">
+            <div class="w-foot">
               <span>Crafted by <span class="brand-inline"><span class="bm-f-white">FRAMATIC</span><span class="bm-s">social</span></span></span>
             </div>
           </div>
 
-          <div class="reel-frame-card nd-frame-card pop-hover">
-            <div class="reel-frame-head nd-frame-head">
+          <div class="reel-frame-card pop-hover">
+            <div class="reel-frame-head">
               <span>01 · Royal Jodhpuri Collection</span>
-              <a href="https://www.instagram.com/share/BBg3djorgw" target="_blank" rel="noopener noreferrer">Open ↗</a>
+              <a href="https://www.instagram.com/share/BBg3djorgw" target="_blank" rel="noopener noreferrer">Open ↗︎</a>
             </div>
             <div class="reel-viewport" data-embed="https://www.instagram.com/reel/DftK1bpvdjO/embed/">
               <img src="assets/reel_nd_1.webp" alt="Royal Jodhpuri Collection Reel Cover" class="reel-cover-img" width="360" height="639" loading="lazy" decoding="async" />
-              <button type="button" class="reel-play-btn nd-play-btn" aria-label="Play Royal Jodhpuri Reel">
+              <button type="button" class="reel-play-btn" aria-label="Play Royal Jodhpuri Reel">
                 <span class="play-tri">▶</span> Play Reel
               </button>
             </div>
           </div>
 
-          <div class="reel-frame-card nd-frame-card pop-hover">
-            <div class="reel-frame-head nd-frame-head">
+          <div class="reel-frame-card pop-hover">
+            <div class="reel-frame-head">
               <span>02 · Royal Sherwani Collection</span>
-              <a href="https://www.instagram.com/share/BAVR6xp0b-" target="_blank" rel="noopener noreferrer">Open ↗</a>
+              <a href="https://www.instagram.com/share/BAVR6xp0b-" target="_blank" rel="noopener noreferrer">Open ↗︎</a>
             </div>
             <div class="reel-viewport" data-embed="https://www.instagram.com/reel/Dex8zHKPiuG/embed/">
               <img src="assets/reel_nd_2.webp" alt="Royal Sherwani Collection Reel Cover" class="reel-cover-img" width="360" height="639" loading="lazy" decoding="async" />
-              <button type="button" class="reel-play-btn nd-play-btn" aria-label="Play Royal Sherwani Reel">
+              <button type="button" class="reel-play-btn" aria-label="Play Royal Sherwani Reel">
                 <span class="play-tri">▶</span> Play Reel
               </button>
             </div>
@@ -471,87 +481,87 @@
     <!-- =========================================================
          ACT 3B: BESPOKE WORLD OF EQUITY CLASSES
          ========================================================= -->
-    <section id="equity" class="sec world-equity">
+    <section id="equity" class="sec world world-equity">
       <div class="container">
         <div class="world-banner pop-reveal">
-          <div class="eq-watermark-bg" aria-hidden="true">
-            <img src="assets/equity_watermark.png" alt="" class="eq-watermark-img" width="340" height="273" loading="lazy" decoding="async" />
+          <div class="w-emblem" aria-hidden="true">
+            <img src="assets/equity_watermark.png" alt="" width="340" height="273" loading="lazy" decoding="async" />
           </div>
 
           <div class="world-banner-inner">
             <div class="client-id-lockup">
-              <div class="eq-logo-frame pop-hover">
+              <div class="w-logo-frame">
                 <img src="assets/equity_logo_hi.webp" alt="Equity Classes Logo" width="360" height="360" loading="lazy" decoding="async" />
               </div>
               <div>
-                <span class="eq-kicker">Featured Work · CA &amp; CS Coaching · Lalpur, Ranchi</span>
-                <h2 class="eq-title">Equity Classes</h2>
-                <p class="eq-sub">
+                <span class="w-kicker">Featured Work · CA &amp; CS Coaching · Lalpur, Ranchi</span>
+                <h2 class="w-title">Equity Classes</h2>
+                <p class="w-sub">
                   Sharp academic authority meets relatable student storytelling — structured reels built to stop thumbs across Ranchi’s commerce community.
                 </p>
               </div>
             </div>
 
             <div class="world-controls">
-              <a href="https://www.instagram.com/equityclasses/reels/" target="_blank" rel="noopener noreferrer" class="eq-btn pop-hover">
-                @equityclasses ↗
+              <a href="https://www.instagram.com/equityclasses/reels/" target="_blank" rel="noopener noreferrer" class="w-link">
+                @equityclasses ↗︎
               </a>
               <div class="h-arrows">
-                <button type="button" class="h-arrow eq-arrow pop-hover" data-scroll-target="eq-shelf" data-dir="-1" aria-label="Scroll left">←</button>
-                <button type="button" class="h-arrow eq-arrow pop-hover" data-scroll-target="eq-shelf" data-dir="1" aria-label="Scroll right">→</button>
+                <button type="button" class="h-arrow pop-hover" data-scroll-target="eq-shelf" data-dir="-1" aria-label="Scroll left">←</button>
+                <button type="button" class="h-arrow pop-hover" data-scroll-target="eq-shelf" data-dir="1" aria-label="Scroll right">→</button>
               </div>
             </div>
           </div>
         </div>
 
         <div id="eq-shelf" class="horizontal-shelf pop-reveal">
-          <div class="shelf-story-card eq-story-card pop-hover">
+          <div class="shelf-story-card pop-hover">
             <div class="shelf-story-top">
-              <span class="eq-pill">Standout Campaign</span>
+              <span class="w-pill">Standout Campaign</span>
               <h3>Unlocking ambition through sharp stories.</h3>
               <p>
                 From brand storytelling to CA &amp; CS admission campaigns, we shaped Equity Classes’ reels into a crisp, student-first visual system.
               </p>
             </div>
-            <div class="eq-card-footer">
+            <div class="w-foot">
               <span>Crafted by <span class="brand-inline"><span class="bm-f-white">FRAMATIC</span><span class="bm-s">social</span></span></span>
             </div>
           </div>
 
-          <div class="reel-frame-card eq-frame-card pop-hover">
-            <div class="reel-frame-head eq-frame-head">
+          <div class="reel-frame-card pop-hover">
+            <div class="reel-frame-head">
               <span>01 · The Equity Story</span>
-              <a href="https://www.instagram.com/share/EPkogc978" target="_blank" rel="noopener noreferrer">Open ↗</a>
+              <a href="https://www.instagram.com/share/EPkogc978" target="_blank" rel="noopener noreferrer">Open ↗︎</a>
             </div>
             <div class="reel-viewport" data-embed="https://www.instagram.com/reel/DeHJN-wyCpR/embed/">
               <img src="assets/reel_eq_1.webp" alt="The Equity Story Reel Cover" class="reel-cover-img" width="380" height="675" loading="lazy" decoding="async" />
-              <button type="button" class="reel-play-btn eq-play-btn" aria-label="Play Equity Story Reel">
+              <button type="button" class="reel-play-btn" aria-label="Play Equity Story Reel">
                 <span class="play-tri">▶</span> Play Reel
               </button>
             </div>
           </div>
 
-          <div class="reel-frame-card eq-frame-card pop-hover">
-            <div class="reel-frame-head eq-frame-head">
+          <div class="reel-frame-card pop-hover">
+            <div class="reel-frame-head">
               <span>02 · CS Admissions</span>
-              <a href="https://www.instagram.com/share/Dj0mzb0HL" target="_blank" rel="noopener noreferrer">Open ↗</a>
+              <a href="https://www.instagram.com/share/Dj0mzb0HL" target="_blank" rel="noopener noreferrer">Open ↗︎</a>
             </div>
             <div class="reel-viewport" data-embed="https://www.instagram.com/reel/DfPVGuNBei6/embed/">
               <img src="assets/reel_eq_2.webp" alt="CS Admissions Reel Cover" class="reel-cover-img" width="380" height="676" loading="lazy" decoding="async" />
-              <button type="button" class="reel-play-btn eq-play-btn" aria-label="Play CS Admissions Reel">
+              <button type="button" class="reel-play-btn" aria-label="Play CS Admissions Reel">
                 <span class="play-tri">▶</span> Play Reel
               </button>
             </div>
           </div>
 
-          <div class="reel-frame-card eq-frame-card pop-hover">
-            <div class="reel-frame-head eq-frame-head">
+          <div class="reel-frame-card pop-hover">
+            <div class="reel-frame-head">
               <span>03 · CA All Levels</span>
-              <a href="https://www.instagram.com/share/BAYmuaZJ9X" target="_blank" rel="noopener noreferrer">Open ↗</a>
+              <a href="https://www.instagram.com/share/BAYmuaZJ9X" target="_blank" rel="noopener noreferrer">Open ↗︎</a>
             </div>
             <div class="reel-viewport" data-embed="https://www.instagram.com/reel/Det6KG1Bf9F/embed/">
               <img src="assets/reel_eq_3.webp" alt="CA All Levels Reel Cover" class="reel-cover-img" width="380" height="674" loading="lazy" decoding="async" />
-              <button type="button" class="reel-play-btn eq-play-btn" aria-label="Play CA Admissions Reel">
+              <button type="button" class="reel-play-btn" aria-label="Play CA Admissions Reel">
                 <span class="play-tri">▶</span> Play Reel
               </button>
             </div>
@@ -586,15 +596,22 @@
           </div>
 
           <a href="https://www.instagram.com/share/DioOKJhm-" target="_blank" rel="noopener noreferrer" class="btn btn-white pop-hover">
-            Watch Campaign Reel on Instagram ↗
+            Watch Campaign Reel on Instagram ↗︎
           </a>
         </div>
 
         <div class="oob-reel-wrap pop-reveal">
+          <div class="oob-stage">
+          <div class="crate crate-floor" aria-hidden="true"></div>
+          <div class="crate crate-back" aria-hidden="true"></div>
+          <div class="crate crate-left" aria-hidden="true"></div>
+          <div class="crate crate-right" aria-hidden="true"></div>
+          <div class="crate flap-left" aria-hidden="true"></div>
+          <div class="crate flap-right" aria-hidden="true"></div>
           <div class="reel-frame-card oob-frame-card pop-hover">
             <div class="reel-frame-head oob-frame-head">
               <span>Durga Puja · Ranchi</span>
-              <a href="https://www.instagram.com/share/DioOKJhm-" target="_blank" rel="noopener noreferrer">Open ↗</a>
+              <a href="https://www.instagram.com/share/DioOKJhm-" target="_blank" rel="noopener noreferrer">Open ↗︎</a>
             </div>
             <div class="reel-viewport" data-embed="https://www.instagram.com/reel/DeoxLMWyyN1/embed/">
               <img src="assets/reel_oob.webp" alt="Out of the Box Durga Puja Reel Cover" class="reel-cover-img" width="380" height="674" loading="lazy" decoding="async" />
@@ -602,6 +619,9 @@
                 <span class="play-tri">▶</span> Play Reel
               </button>
             </div>
+          </div>
+          <div class="crate crate-front" aria-hidden="true"></div>
+          <div class="crate flap-front" aria-hidden="true"></div>
           </div>
         </div>
       </div>
@@ -638,7 +658,7 @@
 
           <div id="srv-detail" class="srv-detail pop-hover">
             <div>
-              <div class="srv-detail-tag" id="srv-tag">01 · Content Engine</div>
+              <div class="srv-detail-tag" id="srv-tag">Content engine</div>
               <h3 id="srv-title">Reels &amp; Video Production</h3>
               <p id="srv-desc">
                 From first hook to final sound mix — Gaurav shoots it cleanly on set and Krishna cuts it with tight rhythm, motion graphics, and retention pacing.
@@ -696,7 +716,7 @@
                     <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
                     <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
                   </svg>
-                  <span>@krishna_khandelwal_._ ↗</span>
+                  <span>@krishna_khandelwal_._ ↗︎</span>
                 </a>
               </div>
             </div>
@@ -733,7 +753,7 @@
                     <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
                     <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
                   </svg>
-                  <span>@grvshoots ↗</span>
+                  <span>@grvshoots ↗︎</span>
                 </a>
               </div>
             </div>
@@ -765,7 +785,7 @@
 
           <div class="contact-cta-row">
             <a href="https://wa.me/919123207959" target="_blank" rel="noopener noreferrer" class="btn btn-white pop-hover">
-              Chat on WhatsApp ↗
+              Chat on WhatsApp ↗︎
             </a>
             <a href="Framatic_Social_Portfolio_Deck.pdf" download class="btn btn-outline-white pop-hover">
               Pitch Deck (PDF) ↓
@@ -798,8 +818,8 @@
           <button type="submit" class="btn btn-red btn-block pop-hover">Copy Brief &amp; Prepare Send →</button>
           <div id="brief-status" class="brief-status" aria-live="polite"></div>
           <div id="brief-send-links" class="brief-send-links hidden">
-            <a id="brief-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-soft-red btn-sm">Send on WhatsApp ↗</a>
-            <a id="brief-mail" href="#" class="btn btn-soft-red btn-sm">Send via Email ↗</a>
+            <a id="brief-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-soft-red btn-sm">Send on WhatsApp ↗︎</a>
+            <a id="brief-mail" href="#" class="btn btn-soft-red btn-sm">Send via Email ↗︎</a>
           </div>
         </form>
       </div>
@@ -821,6 +841,6 @@
     <a href="#contact" class="btn btn-red">Start a project →</a>
   </div>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
